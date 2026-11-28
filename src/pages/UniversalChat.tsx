@@ -152,9 +152,12 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
       };
 
       const finalMessages = [...updatedMessages, assistantMessage];
-      setMessages(finalMessages);
-
-      setSessions(
+    setMessages(finalMessages);
+const nextUsed = Math.min(DAILY_AI_LIMIT, usedToday + 1);
+setUsedToday(nextUsed);
+if (typeof window !== 'undefined') {
+  localStorage.setItem(getTodayLimitKey(), String(nextUsed));
+}  setSessions(
         sessions.map((s) => {
           if (s.id === currentSessionId) {
             return {
@@ -369,8 +372,14 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
         </div>
 
         {/* Input Form */}
-        <form
-          onSubmit={handleSendMessage}
+        <div className="px-4 pt-2 text-xs flex items-center justify-between">
+  <span className={isLimitReached ? 'text-rose-500 font-medium' : 'opacity-75'}>
+    {isLimitReached
+      ? `Aaj ki daily limit (${DAILY_AI_LIMIT}/${DAILY_AI_LIMIT}) khatam ho gayi hai. Kal dobara try karein.`
+      : `Aaj bache hue AI sawal: ${remainingToday} / ${DAILY_AI_LIMIT}`}
+  </span>
+</div>
+       <form   onSubmit={handleSendMessage}
           className={`p-3 sm:p-4 border-t flex items-center gap-2 ${
             darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
@@ -381,14 +390,14 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything (GK, Math, Science, Translation, Coding, Essays)..."
             className={`flex-1 px-4 py-2.5 rounded-xl border text-sm outline-none ${
-              darkMode
+              darkMode 
                 ? 'bg-slate-950 border-slate-700 text-white focus:border-indigo-500'
                 : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
-            }`}
+            }`} disabled={loading || isLimitReached}
           />
           <button
             type="submit"
-            disabled={loading || !input.trim()}
+            disabled={loading || isLimitReached || !input.trim()}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-medium"
           >
             <Send className="w-4 h-4" />
