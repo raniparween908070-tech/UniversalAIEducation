@@ -34,6 +34,7 @@ function getTodayDateStr(): string {
 function getTodayLimitKey(): string {
   return `gyan_ai_used_${getTodayDateStr()}`;
 }
+
 export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggleDarkMode }) => {
   const [sessions, setSessions] = useState<ChatSession[]>([
     {
@@ -51,6 +52,14 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
   const [subject, setSubject] = useState<string>('General');
   const [language, setLanguage] = useState<string>('Hindi');
+  const [usedToday, setUsedToday] = useState<number>(() => {
+    if (typeof window === 'undefined') return 0;
+    const saved = Number(localStorage.getItem(getTodayLimitKey()) || '0');
+    return Number.isNaN(saved) ? 0 : Math.min(DAILY_AI_LIMIT, Math.max(0, saved));
+  });
+
+  const remainingToday = Math.max(0, DAILY_AI_LIMIT - usedToday);
+  const isLimitReached = usedToday >= DAILY_AI_LIMIT;
 
   const handleNewChat = () => {
     const newId = 'session_' + Date.now();
@@ -101,6 +110,7 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || loading) return;
+    if (isLimitReached) return;
 
     const userMsgText = input.trim();
     setInput('');
@@ -152,12 +162,13 @@ export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggle
       };
 
       const finalMessages = [...updatedMessages, assistantMessage];
-    setMessages(finalMessages);
-const nextUsed = Math.min(DAILY_AI_LIMIT, usedToday + 1);
-setUsedToday(nextUsed);
-if (typeof window !== 'undefined') {
-  localStorage.setItem(getTodayLimitKey(), String(nextUsed));
-}  setSessions(
+      setMessages(finalMessages);
+      const nextUsed = Math.min(DAILY_AI_LIMIT, usedToday + 1);
+      setUsedToday(nextUsed);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem(getTodayLimitKey(), String(nextUsed));
+      }
+      setSessions(
         sessions.map((s) => {
           if (s.id === currentSessionId) {
             return {
@@ -373,13 +384,15 @@ if (typeof window !== 'undefined') {
 
         {/* Input Form */}
         <div className="px-4 pt-2 text-xs flex items-center justify-between">
-  <span className={isLimitReached ? 'text-rose-500 font-medium' : 'opacity-75'}>
-    {isLimitReached
-      ? `Aaj ki daily limit (${DAILY_AI_LIMIT}/${DAILY_AI_LIMIT}) khatam ho gayi hai. Kal dobara try karein.`
-      : `Aaj bache hue AI sawal: ${remainingToday} / ${DAILY_AI_LIMIT}`}
-  </span>
-</div>
-       <form   onSubmit={handleSendMessage}
+          <span className={isLimitReached ? 'text-rose-500 font-medium' : 'opacity-75'}>
+            {isLimitReached
+              ? `Aaj ki daily limit (${DAILY_AI_LIMIT}/${DAILY_AI_LIMIT}) khatam ho gayi hai. Kal dobara try karein.`
+              : `Aaj bache hue AI sawal: ${remainingToday} / ${DAILY_AI_LIMIT}`}
+          </span>
+        </div>
+
+        <form
+          onSubmit={handleSendMessage}
           className={`p-3 sm:p-4 border-t flex items-center gap-2 ${
             darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
@@ -390,10 +403,11 @@ if (typeof window !== 'undefined') {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask anything (GK, Math, Science, Translation, Coding, Essays)..."
             className={`flex-1 px-4 py-2.5 rounded-xl border text-sm outline-none ${
-              darkMode 
+              darkMode
                 ? 'bg-slate-950 border-slate-700 text-white focus:border-indigo-500'
                 : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
-            }`} disabled={loading || isLimitReached}
+            }`}
+            disabled={loading || isLimitReached}
           />
           <button
             type="submit"
