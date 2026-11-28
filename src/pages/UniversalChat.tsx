@@ -21,7 +21,19 @@ export interface UniversalChatProps {
 }
 
 const WORKER_URL = 'https://universal-chat-api.mdsabbir1254783.workers.dev';
+const DAILY_AI_LIMIT = 5;
 
+function getTodayDateStr(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getTodayLimitKey(): string {
+  return `gyan_ai_used_${getTodayDateStr()}`;
+}
 export const UniversalChat: React.FC<UniversalChatProps> = ({ darkMode, onToggleDarkMode }) => {
   const [sessions, setSessions] = useState<ChatSession[]>([
     {
