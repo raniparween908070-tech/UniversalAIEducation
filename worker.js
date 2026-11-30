@@ -128,11 +128,14 @@ function renderAdminPage() {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const { pathname } = url;
+    const pathname = url.pathname.replace(/\/+$/, "") || "/";
 
     if (pathname === "/admin" && request.method === "GET") {
       return new Response(renderAdminPage(), {
-        headers: { "Content-Type": "text/html; charset=UTF-8" }
+        headers: {
+          "Content-Type": "text/html; charset=UTF-8",
+          "Cache-Control": "no-store"
+        }
       });
     }
 
