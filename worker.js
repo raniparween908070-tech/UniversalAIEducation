@@ -24,12 +24,10 @@ function escapeHtml(str = "") {
 
 function renderPublicPage(slug, pageMeta, htmlContent) {
   const links = Object.entries(PAGES)
-    .map(
-      ([key, item]) =>
-        `<a href="${item.path}" style="margin-right:12px;color:#93c5fd;text-decoration:none;${
-          key === slug ? "font-weight:700;text-decoration:underline;" : ""
-        }">${item.title}</a>`
-    )
+    .map(([key, item]) => {
+      const activeStyle = key === slug ? "font-weight:700;text-decoration:underline;" : "";
+      return `<a href="${item.path}" style="margin-right:12px;color:#93c5fd;text-decoration:none;${activeStyle}">${escapeHtml(item.title)}</a>`;
+    })
     .join("");
 
   return `<!DOCTYPE html>
@@ -58,7 +56,7 @@ function renderPublicPage(slug, pageMeta, htmlContent) {
 
 function renderAdminPage() {
   const options = Object.entries(PAGES)
-    .map(([key, item]) => `<option value="${key}">${item.title} (${item.path})</option>`)
+    .map(([key, item]) => `<option value="${key}">${escapeHtml(item.title)} (${item.path})</option>`)
     .join("");
 
   return `<!DOCTYPE html>
@@ -69,11 +67,11 @@ function renderAdminPage() {
   <title>Admin Panel</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; margin: 0; padding: 20px; }
-    .wrap { max-width: 820px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; }
+    .wrap { max-width: 760px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; }
     label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: 600; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #0b1020; color: #fff; font-size: 15px; }
-    textarea { min-height: 280px; font-family: monospace; }
-    button { margin-top: 16px; padding: 12px 20px; border-radius: 8px; border: none; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #fff; font-size: 15px; }
+    textarea { min-height: 240px; font-family: monospace; }
+    button { margin-top: 16px; padding: 12px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
     #msg { margin-top: 12px; font-weight: 600; }
   </style>
 </head>
@@ -128,7 +126,7 @@ function renderAdminPage() {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const { pathname } = url;
 
@@ -140,8 +138,10 @@ export default {
 
     if (pathname === "/api/page" && request.method === "GET") {
       const slug = url.searchParams.get("slug");
-      if (!PAGES[slug]) return Response.json({ error: "Invalid slug" }, { status: 400 });
-      const saved = await env.PAGES_KV.get(`page:${slug}`);
+      if (!PAGES[slug]) {
+        return Response.json({ error: "Invalid slug" }, { status: 400 });
+      }
+      const saved = env.PAGES_KV ? await env.PAGES_KV.get(`page:${slug}`) : null;
       return Response.json({ slug, content: saved ?? DEFAULT_CONTENT[slug] });
     }
 
@@ -150,20 +150,29 @@ export default {
       if (!env.ADMIN_PASSWORD || password !== env.ADMIN_PASSWORD) {
         return Response.json({ error: "Wrong password" }, { status: 401 });
       }
-      if (!PAGES[slug]) return Response.json({ error: "Invalid slug" }, { status: 400 });
+      if (!PAGES[slug]) {
+        return Response.json({ error: "Invalid slug" }, { status: 400 });
+      }
+      if (!env.PAGES_KV) {
+        return Response.json({ error: "PAGES_KV binding missing" }, { status: 500 });
+      }
       await env.PAGES_KV.put(`page:${slug}`, String(content ?? ""));
       return Response.json({ ok: true });
     }
 
     for (const [slug, meta] of Object.entries(PAGES)) {
       if (pathname === meta.path && request.method === "GET") {
-        const saved = await env.PAGES_KV.get(`page:${slug}`);
+        const saved = env.PAGES_KV ? await env.PAGES_KV.get(`page:${slug}`) : null;
         return new Response(renderPublicPage(slug, meta, saved ?? DEFAULT_CONTENT[slug]), {
           headers: { "Content-Type": "text/html; charset=UTF-8" }
         });
       }
     }
 
-    return env.ASSETS.fetch(request);
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Not found", { status: 404 });
   }
 };
