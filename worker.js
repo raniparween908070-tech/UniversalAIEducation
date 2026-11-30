@@ -14,6 +14,8 @@ const DEFAULT_CONTENT = {
   terms: "<h2>Terms and Conditions</h2><p>Edit this page anytime from /admin.</p>"
 };
 
+const FALLBACK_ORIGIN = "https://universalaieducation.netlify.app";
+
 function escapeHtml(str = "") {
   return String(str)
     .replaceAll("&", "&amp;")
@@ -149,7 +151,14 @@ export default {
     }
 
     if (pathname === "/api/page" && request.method === "POST") {
-      const { slug, password, content } = await request.json();
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return Response.json({ error: "Invalid JSON" }, { status: 400 });
+      }
+
+      const { slug, password, content } = body;
       if (!env.ADMIN_PASSWORD || password !== env.ADMIN_PASSWORD) {
         return Response.json({ error: "Wrong password" }, { status: 401 });
       }
@@ -172,14 +181,25 @@ export default {
       }
     }
 
-    if (env.ASSETS) {
+    if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
       const assetRes = await env.ASSETS.fetch(request);
       if (assetRes && assetRes.status !== 404) {
         return assetRes;
       }
-      return env.ASSETS.fetch(new Request(`${url.origin}/index.html`, request));
+      const indexRes = await env.ASSETS.fetch(
+        new Request(new URL("/index.html", url.origin).toString(), request)
+      );
+      if (indexRes && indexRes.status !== 404) {
+        return indexRes;
+      }
     }
 
-    return new Response("Not found", { status: 404 });
+    const upstreamUrl = new URL(url.pathname + url.search, FALLBACK_ORIGIN);
+    const upstreamReq = new Request(upstreamUrl.toString(), {
+      method: request.method,
+      headers: request.headers,
+      body: request.method !== "GET" && request.method !== "HEAD" ? request.body : undefined
+    });
+    return fetch(upstreamReq);
   }
 };
