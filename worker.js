@@ -173,7 +173,11 @@ export default {
     }
 
     if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetRes = await env.ASSETS.fetch(request);
+      if (assetRes && assetRes.status !== 404) {
+        return assetRes;
+      }
+      return env.ASSETS.fetch(new Request(`${url.origin}/index.html`, request));
     }
 
     return new Response("Not found", { status: 404 });
