@@ -1,0 +1,169 @@
+const PAGES = {
+  about: { title: "About Us", path: "/about" },
+  contact: { title: "Contact Us", path: "/contact" },
+  privacy: { title: "Privacy Policy", path: "/privacy-policy" },
+  disclaimer: { title: "Disclaimer", path: "/disclaimer" },
+  terms: { title: "Terms and Conditions", path: "/terms" }
+};
+
+const DEFAULT_CONTENT = {
+  about: "<h2>About Us</h2><p>Edit this page anytime from /admin.</p>",
+  contact: "<h2>Contact Us</h2><p>Edit this page anytime from /admin.</p>",
+  privacy: "<h2>Privacy Policy</h2><p>Edit this page anytime from /admin.</p>",
+  disclaimer: "<h2>Disclaimer</h2><p>Edit this page anytime from /admin.</p>",
+  terms: "<h2>Terms and Conditions</h2><p>Edit this page anytime from /admin.</p>"
+};
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function renderPublicPage(slug, pageMeta, htmlContent) {
+  const links = Object.entries(PAGES)
+    .map(
+      ([key, item]) =>
+        `<a href="${item.path}" style="margin-right:12px;color:#93c5fd;text-decoration:none;${
+          key === slug ? "font-weight:700;text-decoration:underline;" : ""
+        }">${item.title}</a>`
+    )
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(pageMeta.title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; line-height: 1.6; }
+    .box { max-width: 820px; margin: 0 auto; background: #1e293b; padding: 24px; border-radius: 12px; }
+    nav { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #334155; display: flex; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <nav>
+      <a href="/" style="margin-right:12px;color:#cbd5e1;text-decoration:none;">Home</a>
+      ${links}
+    </nav>
+    <main>${htmlContent}</main>
+  </div>
+</body>
+</html>`;
+}
+
+function renderAdminPage() {
+  const options = Object.entries(PAGES)
+    .map(([key, item]) => `<option value="${key}">${item.title} (${item.path})</option>`)
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; margin: 0; padding: 20px; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; }
+    label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: 600; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #0b1020; color: #fff; font-size: 15px; }
+    textarea { min-height: 280px; font-family: monospace; }
+    button { margin-top: 16px; padding: 12px 20px; border-radius: 8px; border: none; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    #msg { margin-top: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Admin Panel</h2>
+    <label for="pass">Admin Password</label>
+    <input type="password" id="pass" placeholder="Enter admin password" />
+
+    <label for="page">Select Page</label>
+    <select id="page">${options}</select>
+
+    <label for="content">Content (HTML or Text)</label>
+    <textarea id="content"></textarea>
+
+    <button type="button" id="save">Save</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const passEl = document.getElementById("pass");
+    const pageEl = document.getElementById("page");
+    const contentEl = document.getElementById("content");
+    const msgEl = document.getElementById("msg");
+
+    async function loadPage() {
+      const res = await fetch("/api/page?slug=" + encodeURIComponent(pageEl.value));
+      const data = await res.json();
+      contentEl.value = data.content || "";
+      msgEl.textContent = "";
+    }
+
+    document.getElementById("save").addEventListener("click", async () => {
+      const res = await fetch("/api/page", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: pageEl.value,
+          password: passEl.value,
+          content: contentEl.value
+        })
+      });
+      const data = await res.json();
+      msgEl.textContent = res.ok ? "Saved!" : (data.error || "Error");
+    });
+
+    pageEl.addEventListener("change", loadPage);
+    loadPage();
+  </script>
+</body>
+</html>`;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+    if (pathname === "/admin" && request.method === "GET") {
+      return new Response(renderAdminPage(), {
+        headers: { "Content-Type": "text/html; charset=UTF-8" }
+      });
+    }
+
+    if (pathname === "/api/page" && request.method === "GET") {
+      const slug = url.searchParams.get("slug");
+      if (!PAGES[slug]) return Response.json({ error: "Invalid slug" }, { status: 400 });
+      const saved = await env.PAGES_KV.get(`page:${slug}`);
+      return Response.json({ slug, content: saved ?? DEFAULT_CONTENT[slug] });
+    }
+
+    if (pathname === "/api/page" && request.method === "POST") {
+      const { slug, password, content } = await request.json();
+      if (!env.ADMIN_PASSWORD || password !== env.ADMIN_PASSWORD) {
+        return Response.json({ error: "Wrong password" }, { status: 401 });
+      }
+      if (!PAGES[slug]) return Response.json({ error: "Invalid slug" }, { status: 400 });
+      await env.PAGES_KV.put(`page:${slug}`, String(content ?? ""));
+      return Response.json({ ok: true });
+    }
+
+    for (const [slug, meta] of Object.entries(PAGES)) {
+      if (pathname === meta.path && request.method === "GET") {
+        const saved = await env.PAGES_KV.get(`page:${slug}`);
+        return new Response(renderPublicPage(slug, meta, saved ?? DEFAULT_CONTENT[slug]), {
+          headers: { "Content-Type": "text/html; charset=UTF-8" }
+        });
+      }
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};
