@@ -14,8 +14,6 @@ const DEFAULT_CONTENT = {
   terms: "<h2>Terms and Conditions</h2><p>Edit this page anytime from /admin.</p>"
 };
 
-const FALLBACK_ORIGIN = "https://universalaieducation.netlify.app";
-
 function escapeHtml(str = "") {
   return String(str)
     .replaceAll("&", "&amp;")
@@ -194,12 +192,6 @@ export default {
       }
     }
 
-    const upstreamUrl = new URL(url.pathname + url.search, FALLBACK_ORIGIN);
-    const upstreamReq = new Request(upstreamUrl.toString(), {
-      method: request.method,
-      headers: request.headers,
-      body: request.method !== "GET" && request.method !== "HEAD" ? request.body : undefined
-    });
-    return fetch(upstreamReq);
+    return new Response("Not found", { status: 404 });
   }
 };
