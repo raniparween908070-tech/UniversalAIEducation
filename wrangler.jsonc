@@ -6,11 +6,5 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  },
-  "kv_namespaces": [
-    {
-      "binding": "PAGES_KV",
-      "id": "9de3cdb6b0a243c98f4ebfeef17f0423"
-    }
-  ]
+  }
 }
