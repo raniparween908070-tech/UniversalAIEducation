@@ -159,6 +159,11 @@
       gap: 10px;
     }
     .qa-banner p { margin: 0; color: var(--text); font-size: 0.94rem; }
+    .qa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .open-qa-btn {
       display: inline-block;
       background: var(--primary);
@@ -206,7 +211,8 @@
         <a href="/">Home</a>
         <a href="#articles">Study Notes</a>
         <a href="#qa">Quick Q&amp;A</a>
-        <a href="/science-part-1a.html">Science Q&amp;A</a>
+        <a href="/science-part-1a.html">Part 1A</a>
+        <a href="/science-part-2a.html">Part 2A</a>
         <a href="/about.html">About</a>
       </nav>
     </div>
@@ -248,6 +254,15 @@
         <a class="read-btn" href="/newtons-laws.html">Article Padhein &rarr;</a>
       </div>
 
+      <div class="card" data-cat="Science">
+        <div>
+          <span class="tag">Science</span>
+          <h2>Science Q&amp;A Part 2A (Q201&ndash;Q400)</h2>
+          <p>Physics, Chemistry aur Biology ke 200 sawal-jawab aur instant search ek hi jagah.</p>
+        </div>
+        <a class="read-btn" href="/science-part-2a.html">Part 2A Kholein &rarr;</a>
+      </div>
+
       <div class="card" data-cat="Math">
         <div>
           <span class="tag">Math</span>
@@ -279,8 +294,11 @@
     <section class="qa-box" id="qa">
       <h2 class="section-title" style="margin-top:0;">Instant Study Q&amp;A (Bina API Key)</h2>
       <div class="qa-banner">
-        <p><strong>Science Q&amp;A Part 1A</strong> ke click-to-reveal sawal-jawab aur search ke liye full page kholein.</p>
-        <a class="open-qa-btn" href="/science-part-1a.html">Science Part 1A Kholein &rarr;</a>
+        <p><strong>Science Q&amp;A Banks</strong> ke click-to-reveal sawal-jawab aur search ke liye full page kholein.</p>
+        <div class="qa-actions">
+          <a class="open-qa-btn" href="/science-part-1a.html">Part 1A Kholein &rarr;</a>
+          <a class="open-qa-btn" href="/science-part-2a.html">Part 2A (201&ndash;400) Kholein &rarr;</a>
+        </div>
       </div>
       <details>
         <summary>Q1. Photosynthesis me kaun si gas zaroori hai aur kaun si banti hai?</summary>
