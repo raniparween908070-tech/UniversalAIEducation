@@ -1,28 +1,312 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="khzac5BjPiE6lniST62_qRLYqBaVJIvIr-Pxyo_rx-I" />
-    <title>Gyan AI - Universal AI Education & Knowledge Portal</title>
-    <meta name="description" content="Ask any question on any subject, language, or topic. Powered by Cloudflare AI, interactive quizzes, translation tools, and professional education resources." />
-    <meta property="og:title" content="Gyan AI - Universal AI Education & Knowledge Portal" />
-    <meta property="og:description" content="Ask any question on any subject, language, or topic. Powered by Cloudflare AI, interactive quizzes, translation tools, and professional education resources." />
-    <meta property="og:type" content="website" />
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9TD6BQ51D8"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="khzac5BjPiE6lniST62_qRLYqBaVJIvIr-Pxyo_rx-I" />
+  <title>Universal AI Learning | Free Study Notes, Formulas &amp; Q&amp;A</title>
+  <meta name="description" content="Science, Math, English Grammar aur GK ke aasan study notes, formulas, aur instant Q&A bina kisi login ke padhein." />
+  <meta property="og:title" content="Universal AI Learning | Free Study Notes, Formulas &amp; Q&amp;A" />
+  <meta property="og:description" content="Science, Math, English Grammar aur GK ke aasan study notes, formulas, aur instant Q&A bina kisi login ke padhein." />
+  <meta property="og:type" content="website" />
 
-  gtag('config', 'G-9TD6BQ51D8');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9TD6BQ51D8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9TD6BQ51D8');
+  </script>
 
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--primary); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 14px; font-size: 0.95rem; }
+    nav a:hover { color: var(--primary); }
+    .hero {
+      max-width: 960px;
+      margin: 22px auto 14px;
+      padding: 26px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 16px; }
+    .search-box {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .filter-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main { max-width: 960px; margin: 16px auto; padding: 0 14px; }
+    .section-title { font-size: 1.2rem; margin: 18px 0 12px; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .card p { font-size: 0.93rem; color: var(--muted); margin-bottom: 14px; }
+    .read-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .qa-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 22px;
+    }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+    footer {
+      max-width: 960px;
+      margin: 28px auto 34px;
+      padding: 0 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">Universal AI Learning</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="#articles">Study Notes</a>
+        <a href="#qa">Quick Q&amp;A</a>
+        <a href="/about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Free Study Notes, Formulas &amp; Q&amp;A</h1>
+    <p>Bina kisi login ya limit ke Science, Math, English Grammar aur GK ke aasan notes padhein.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Topic search karein... (jaise Photosynthesis, Tense, Formula)" />
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="Science">Science</button>
+      <button class="filter-btn" data-cat="Math">Math</button>
+      <button class="filter-btn" data-cat="English">English</button>
+      <button class="filter-btn" data-cat="GK">GK</button>
+    </div>
+  </section>
+
+  <main>
+    <h2 class="section-title" id="articles">Latest Study Articles</h2>
+    <div class="grid" id="articleGrid">
+      <div class="card" data-cat="Science">
+        <div>
+          <span class="tag">Science</span>
+          <h2>Photosynthesis Kya Hai?</h2>
+          <p>Definition, chemical equation, chlorophyll aur important practice MCQs aasan Hindi me.</p>
+        </div>
+        <a class="read-btn" href="/photosynthesis.html">Article Padhein &rarr;</a>
+      </div>
+
+      <div class="card" data-cat="Science">
+        <div>
+          <span class="tag">Science</span>
+          <h2>Newton's Laws of Motion</h2>
+          <p>Gati ke teeno niyam (1st, 2nd, 3rd law) rozmarra ke udaharan aur formulas ke saath.</p>
+        </div>
+        <a class="read-btn" href="/newtons-laws.html">Article Padhein &rarr;</a>
+      </div>
+
+      <div class="card" data-cat="Math">
+        <div>
+          <span class="tag">Math</span>
+          <h2>Important Algebra &amp; Area Formulas</h2>
+          <p>Class 8 se 12 tak ke sabhi zaroori bijganit aur kshetrafal ke sutra ek hi jagah.</p>
+        </div>
+        <a class="read-btn" href="/math-formulas.html">Article Padhein &rarr;</a>
+      </div>
+
+      <div class="card" data-cat="English">
+        <div>
+          <span class="tag">English</span>
+          <h2>Tenses in Hindi (Complete Chart)</h2>
+          <p>Present, Past aur Future tense ke rules, examples aur translation tricks.</p>
+        </div>
+        <a class="read-btn" href="/tenses-in-hindi.html">Article Padhein &rarr;</a>
+      </div>
+
+      <div class="card" data-cat="GK">
+        <div>
+          <span class="tag">GK</span>
+          <h2>Indian Geography Top 50 Questions</h2>
+          <p>Bharat ki nadiyan, pahad, rajya aur competitive exams me pooche jane wale sawal-jawab.</p>
+        </div>
+        <a class="read-btn" href="/indian-geography-gk.html">Article Padhein &rarr;</a>
+      </div>
+    </div>
+
+    <section class="qa-box" id="qa">
+      <h2 class="section-title" style="margin-top:0;">Instant Study Q&amp;A (Bina API Key)</h2>
+      <details>
+        <summary>Q1. Photosynthesis me kaun si gas zaroori hai aur kaun si banti hai?</summary>
+        <p>Paudhe Carbon Dioxide (CO₂) lete hain aur Oxygen (O₂) bahar nikalte hain.</p>
+      </details>
+      <details>
+        <summary>Q2. (a + b)² ka formula kya hota hai?</summary>
+        <p>(a + b)² = a² + 2ab + b² hota hai.</p>
+      </details>
+      <details>
+        <summary>Q3. Tense kitne prakar ke hote hain?</summary>
+        <p>Mukhya roop se 3 prakar ke hote hain: Present Tense, Past Tense, aur Future Tense. Har ek ke 4 bhaag hote hain (kul 12).</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+    </div>
+    <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    let activeCat = "all";
+
+    function filterArticles() {
+      const q = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        const cat = card.getAttribute("data-cat");
+        const matchCat = activeCat === "all" || cat === activeCat;
+        const matchText = text.includes(q);
+        card.style.display = matchCat && matchText ? "flex" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", filterArticles);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.getAttribute("data-cat");
+        filterArticles();
+      });
+    });
+  </script>
+</body>
 </html>
-
