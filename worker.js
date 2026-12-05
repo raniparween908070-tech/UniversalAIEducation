@@ -170,25 +170,36 @@ export default {
       return Response.json({ ok: true });
     }
 
-    // 1. Pehle static asset (jaise /about.html, /admin-pages.html, /js/page-loader.js, /index.html) check karein
+    // Agar static HTML file (.html) ya asset (.js, .css, .png, etc.) maangi gayi hai
     if (env.ASSETS && typeof env.ASSETS.fetch === "function" && request.method === "GET") {
-      const assetRes = await env.ASSETS.fetch(request);
-      if (assetRes && assetRes.status !== 404) {
-        return assetRes;
+      if (pathname.includes(".")) {
+        const directRes = await env.ASSETS.fetch(request);
+        if (directRes && directRes.status === 200) {
+          return directRes;
+        }
       }
 
-      // Agar extension nahi hai (jaise /about), toh /about.html static file try karein
-      if (!pathname.includes(".")) {
-        const htmlAssetRes = await env.ASSETS.fetch(
+      // Agar /about, /contact, /privacy-policy, /disclaimer, /terms hai toh pehle .html asset check karein
+      const slugMatch = Object.entries(PAGES).find(([, meta]) => meta.path === pathname);
+      if (slugMatch) {
+        const htmlRes = await env.ASSETS.fetch(
           new Request(new URL(`${pathname}.html`, url.origin).toString(), request)
         );
-        if (htmlAssetRes && htmlAssetRes.status !== 404) {
-          return htmlAssetRes;
+        const contentType = htmlRes.headers.get("content-type") || "";
+        // SPA fallback se aaye index.html ko alag pehchanne ke liye check
+        if (htmlRes && htmlRes.status === 200 && contentType.includes("text/html")) {
+          const text = await htmlRes.text();
+          if (!text.includes("Edit this page anytime from /admin")) {
+            return new Response(text, {
+              status: 200,
+              headers: { "Content-Type": "text/html; charset=UTF-8" }
+            });
+          }
         }
       }
     }
 
-    // 2. Agar static file nahi mili, tab PAGES_KV / default HTML page render karein
+    // Pages route (/about, /contact, etc.) ke liye KV / default content
     for (const [slug, meta] of Object.entries(PAGES)) {
       if (pathname === meta.path && request.method === "GET") {
         const saved = env.PAGES_KV ? await env.PAGES_KV.get(`page:${slug}`) : null;
@@ -198,8 +209,12 @@ export default {
       }
     }
 
-    // 3. Root ya fallback ke liye index.html
+    // Root ya baaki routes ke liye static asset / index.html
     if (env.ASSETS && typeof env.ASSETS.fetch === "function") {
+      const assetRes = await env.ASSETS.fetch(request);
+      if (assetRes && assetRes.status !== 404) {
+        return assetRes;
+      }
       const indexRes = await env.ASSETS.fetch(
         new Request(new URL("/index.html", url.origin).toString(), request)
       );
