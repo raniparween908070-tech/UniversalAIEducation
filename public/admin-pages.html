@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Page Editor | Universal AI Learning</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.6;
+    }
+    .box {
+      max-width: 760px;
+      margin: 16px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 10px; color: var(--primary); }
+    p.note { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; font-size: 0.95rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 220px; resize: vertical; }
+    .btn {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn.secondary { background: #e2e8f0; color: var(--text); margin-left: 8px; }
+    .status { margin-top: 12px; font-weight: 600; color: var(--primary); min-height: 22px; }
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .top-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box" id="loginCard">
+    <h1>Admin Login</h1>
+    <p class="note">About Us, Contact Us, Privacy Policy, Disclaimer aur Terms &amp; Conditions edit karne ke liye login karein.</p>
+    <label for="adminPass">Admin Password</label>
+    <input type="password" id="adminPass" placeholder="Password daalein (default: admin123)" />
+    <button class="btn" id="loginBtn" type="button">Login Karein</button>
+    <div class="status" id="loginMsg"></div>
+  </div>
+
+  <div class="box hidden" id="editorCard">
+    <h1>Policy &amp; Info Page Editor</h1>
+    <p class="note">Page chunein, content badlein aur Save karein.</p>
+
+    <label for="pageSelect">Page Chunein</label>
+    <select id="pageSelect">
+      <option value="about">About Us (/about.html)</option>
+      <option value="contact">Contact Us (/contact.html)</option>
+      <option value="privacy-policy">Privacy Policy (/privacy-policy.html)</option>
+      <option value="disclaimer">Disclaimer (/disclaimer.html)</option>
+      <option value="terms">Terms &amp; Conditions (/terms.html)</option>
+    </select>
+
+    <label for="titleInput">Page Heading</label>
+    <input type="text" id="titleInput" />
+
+    <label for="bodyInput">Page Content (Naye paragraph ke liye khali line chhodein)</label>
+    <textarea id="bodyInput"></textarea>
+
+    <button class="btn" id="saveBtn" type="button">Changes Save Karein</button>
+    <button class="btn secondary" id="resetBtn" type="button">Default Reset</button>
+    <div class="status" id="saveMsg"></div>
+
+    <div class="top-links">
+      <a href="/about.html" target="_blank">About dekhein &rarr;</a>
+      <a href="/contact.html" target="_blank">Contact dekhein &rarr;</a>
+      <a href="/privacy-policy.html" target="_blank">Privacy dekhein &rarr;</a>
+      <a href="/disclaimer.html" target="_blank">Disclaimer dekhein &rarr;</a>
+      <a href="/terms.html" target="_blank">Terms dekhein &rarr;</a>
+      <a href="/">Home</a>
+    </div>
+  </div>
+
+  <script src="/js/page-loader.js"></script>
+  <script>
+    const ADMIN_PASS = "admin123"; // Apna password yahan badal lein
+    const loginCard = document.getElementById("loginCard");
+    const editorCard = document.getElementById("editorCard");
+    const pageSelect = document.getElementById("pageSelect");
+    const titleInput = document.getElementById("titleInput");
+    const bodyInput = document.getElementById("bodyInput");
+    const saveMsg = document.getElementById("saveMsg");
+
+    function fillEditor() {
+      const data = loadPageData(pageSelect.value);
+      titleInput.value = data.title;
+      bodyInput.value = data.body;
+      saveMsg.textContent = "";
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const val = document.getElementById("adminPass").value;
+      if (val === ADMIN_PASS) {
+        loginCard.classList.add("hidden");
+        editorCard.classList.remove("hidden");
+        fillEditor();
+      } else {
+        document.getElementById("loginMsg").textContent = "Galat password.";
+      }
+    });
+
+    pageSelect.addEventListener("change", fillEditor);
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      savePageData(pageSelect.value, titleInput.value.trim(), bodyInput.value);
+      saveMsg.textContent = "Saved! Page link par click karke badlav dekhein.";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const store = getPageStore();
+      delete store[pageSelect.value];
+      localStorage.setItem("ual_site_pages_v1", JSON.stringify(store));
+      fillEditor();
+      saveMsg.textContent = "Default content wapas set ho gaya.";
+    });
+  </script>
+</body>
+</html>
