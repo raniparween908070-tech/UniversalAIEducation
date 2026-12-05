@@ -16,6 +16,8 @@ const DEFAULT_CONTENT = {
 
 const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
 const MAX_AI_QUESTIONS = 2;
+const MAX_STORY_WORDS = 2000;
+const STORIES_INDEX_KEY = "stories:index";
 
 function escapeHtml(str = "") {
   return String(str)
@@ -66,6 +68,69 @@ async function getVisitorKey(request) {
   };
 }
 
+function makeSlug(text = "") {
+  return (
+    String(text)
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .slice(0, 60) || `story-${Date.now()}`
+  );
+}
+
+function countWords(text = "") {
+  const clean = String(text).trim();
+  if (!clean) return 0;
+  return clean.split(/\s+/).length;
+}
+
+function sanitizeImageUrl(urlStr = "") {
+  const clean = String(urlStr || "").trim();
+  if (!clean) return "";
+  try {
+    const parsed = new URL(clean);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
+function formatStoryParagraphs(rawText = "") {
+  const paragraphs = String(rawText)
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (!paragraphs.length) {
+    return `<p>${escapeHtml(String(rawText).trim()).replaceAll("\n", "<br>")}</p>`;
+  }
+
+  return paragraphs
+    .map((p) => `<p>${escapeHtml(p).replaceAll("\n", "<br>")}</p>`)
+    .join("\n");
+}
+
+async function getStoriesIndex(kv) {
+  if (!kv) return [];
+  const raw = await kv.get(STORIES_INDEX_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function saveStoriesIndex(kv, list) {
+  await kv.put(STORIES_INDEX_KEY, JSON.stringify(list));
+}
+
 function renderPublicPage(slug, pageMeta, htmlContent) {
   const links = Object.entries(PAGES)
     .map(([key, item]) => {
@@ -90,6 +155,7 @@ function renderPublicPage(slug, pageMeta, htmlContent) {
   <div class="box">
     <nav>
       <a href="/" style="margin-right:12px;color:#cbd5e1;text-decoration:none;">Home</a>
+      <a href="/stories" style="margin-right:12px;color:#6ee7b7;text-decoration:none;">Stories</a>
       <a href="/assessment" style="margin-right:12px;color:#6ee7b7;text-decoration:none;">AI Assessment</a>
       ${links}
     </nav>
@@ -124,6 +190,7 @@ function renderAssessmentPage() {
   <div class="wrap">
     <nav>
       <a href="/">Home</a>
+      <a href="/stories">Stories</a>
       <a href="/assessment" style="font-weight:700;text-decoration:underline;color:#6ee7b7;">AI Assessment</a>
       <a href="/about">About Us</a>
       <a href="/contact">Contact Us</a>
@@ -217,6 +284,110 @@ function renderAssessmentPage() {
 </html>`;
 }
 
+function renderStoriesListPage(stories = []) {
+  const cards = stories.length
+    ? stories
+        .map((st) => {
+          const safeImg = sanitizeImageUrl(st.imageUrl);
+          const imgHtml = safeImg
+            ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(st.title)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:12px;" />`
+            : "";
+          const rawPreview = String(st.body || "").trim();
+          const preview = escapeHtml(rawPreview.slice(0, 180)) + (rawPreview.length > 180 ? "..." : "");
+          return `
+            <article style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;margin-bottom:16px;">
+              ${imgHtml}
+              <h3 style="margin:0 0 6px 0;color:#f8fafc;">${escapeHtml(st.title)}</h3>
+              ${st.heading ? `<div style="color:#93c5fd;font-weight:600;margin-bottom:8px;">${escapeHtml(st.heading)}</div>` : ""}
+              <p style="color:#cbd5e1;margin:0 0 12px 0;">${preview}</p>
+              <a href="/story?slug=${encodeURIComponent(st.slug)}" style="display:inline-block;background:#2563eb;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;">Poori Story Padhein</a>
+            </article>
+          `;
+        })
+        .join("\n")
+    : `<p style="color:#94a3b8;">Abhi koi story publish nahi hui hai. /admin se story add karein.</p>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Stories – Universal AI Learning</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; margin: 0; padding: 20px; line-height: 1.6; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1f2937; }
+    nav { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1f2937; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+    nav a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/stories" style="font-weight:700;text-decoration:underline;color:#6ee7b7;">Stories</a>
+      <a href="/assessment">AI Assessment</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <h2>Education Stories</h2>
+    ${cards}
+  </div>
+</body>
+</html>`;
+}
+
+function renderSingleStoryPage(story) {
+  if (!story) {
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Story Not Found</title>
+  <style>body{font-family:system-ui,sans-serif;background:#090d16;color:#f1f5f9;padding:24px;}a{color:#93c5fd;}</style>
+</head>
+<body>
+  <h2>Story nahi mili</h2>
+  <p><a href="/stories">Sab stories dekhein</a></p>
+</body>
+</html>`;
+  }
+
+  const safeImg = sanitizeImageUrl(story.imageUrl);
+  const imgBlock = safeImg
+    ? `<div style="margin:16px 0;"><img src="${escapeHtml(safeImg)}" alt="${escapeHtml(story.title)}" style="width:100%;max-height:420px;object-fit:cover;border-radius:10px;border:1px solid #334155;" /></div>`
+    : "";
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(story.title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; margin: 0; padding: 20px; line-height: 1.75; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1f2937; }
+    nav { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #1f2937; display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+    nav a { color: #93c5fd; text-decoration: none; }
+    .story-body p { margin-bottom: 14px; color: #e2e8f0; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/stories" style="color:#6ee7b7;">All Stories</a>
+      <a href="/assessment">AI Assessment</a>
+      <a href="/admin">Admin</a>
+    </nav>
+    <h1 style="margin:0 0 8px 0;font-size:28px;">${escapeHtml(story.title)}</h1>
+    ${story.heading ? `<h2 style="margin:0 0 12px 0;font-size:19px;color:#93c5fd;font-weight:600;">${escapeHtml(story.heading)}</h2>` : ""}
+    ${imgBlock}
+    <div class="story-body">${formatStoryParagraphs(story.body)}</div>
+  </div>
+</body>
+</html>`;
+}
+
 function renderAdminPage() {
   const options = Object.entries(PAGES)
     .map(([key, item]) => `<option value="${key}">${escapeHtml(item.title)} (${item.path})</option>`)
@@ -230,17 +401,31 @@ function renderAdminPage() {
   <title>Admin Panel</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #090d16; color: #f1f5f9; margin: 0; padding: 20px; }
-    .wrap { max-width: 760px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #111827; padding: 24px; border-radius: 12px; border: 1px solid #1f2937; }
+    nav { margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #1f2937; display: flex; gap: 12px; font-size: 14px; }
+    nav a { color: #93c5fd; text-decoration: none; }
     label { display: block; margin-top: 14px; margin-bottom: 6px; font-weight: 600; }
     input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #fff; font-size: 15px; }
-    textarea { min-height: 240px; font-family: monospace; }
-    button { margin-top: 16px; padding: 12px 20px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
-    #msg { margin-top: 12px; font-weight: 600; }
+    textarea { min-height: 180px; font-family: inherit; }
+    textarea.code { min-height: 200px; font-family: monospace; }
+    button { margin-top: 14px; margin-right: 8px; padding: 11px 18px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; }
+    button.danger { background: #dc2626; }
+    #msg, #storyMsg { margin-top: 12px; font-weight: 600; }
+    hr { border: 0; border-top: 1px solid #334155; margin: 28px 0; }
+    .meta { font-size: 13px; color: #94a3b8; margin-top: 6px; }
+    .story-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h2>Admin Panel</h2>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/stories">Stories</a>
+      <a href="/assessment">AI Assessment</a>
+    </nav>
+
+    <h2>Admin Panel – Policy Pages</h2>
     <label for="pass">Admin Password</label>
     <input type="password" id="pass" placeholder="Enter admin password" />
 
@@ -248,10 +433,35 @@ function renderAdminPage() {
     <select id="page">${options}</select>
 
     <label for="content">Content (HTML or Text)</label>
-    <textarea id="content"></textarea>
+    <textarea id="content" class="code"></textarea>
 
-    <button type="button" id="save">Save</button>
+    <button type="button" id="save">Save Page</button>
     <div id="msg"></div>
+
+    <hr />
+
+    <h2>Publish / Edit Education Story (Max 2,000 Words)</h2>
+    <input type="hidden" id="storySlug" />
+
+    <label for="storyTitle">Story Title</label>
+    <input type="text" id="storyTitle" placeholder="Jaise: Solar System Ki Kahani" />
+
+    <label for="storyHeading">Story Heading / Subheading</label>
+    <input type="text" id="storyHeading" placeholder="Jaise: 8 Graho Ki Rochak Jankari" />
+
+    <label for="storyImage">Image URL (https://...)</label>
+    <input type="url" id="storyImage" placeholder="https://example.com/story-image.jpg" />
+
+    <label for="storyBody">Story Content (Up to 2,000 words)</label>
+    <textarea id="storyBody" placeholder="Yahan apni 2,000 words tak ki story likhein..."></textarea>
+    <div id="wordCount" class="meta">Words: 0 / 2000</div>
+
+    <button type="button" id="publishStory">Publish / Update Story</button>
+    <button type="button" id="clearStory" class="secondary">Clear Form</button>
+    <div id="storyMsg"></div>
+
+    <h3 style="margin-top:24px;">Published Stories</h3>
+    <div id="storiesList">Loading stories...</div>
   </div>
 
   <script>
@@ -259,6 +469,24 @@ function renderAdminPage() {
     const pageEl = document.getElementById("page");
     const contentEl = document.getElementById("content");
     const msgEl = document.getElementById("msg");
+
+    const storySlugEl = document.getElementById("storySlug");
+    const storyTitleEl = document.getElementById("storyTitle");
+    const storyHeadingEl = document.getElementById("storyHeading");
+    const storyImageEl = document.getElementById("storyImage");
+    const storyBodyEl = document.getElementById("storyBody");
+    const wordCountEl = document.getElementById("wordCount");
+    const storyMsgEl = document.getElementById("storyMsg");
+    const storiesListEl = document.getElementById("storiesList");
+
+    function updateWordCount() {
+      const txt = storyBodyEl.value.trim();
+      const words = txt ? txt.split(/\\s+/).length : 0;
+      wordCountEl.textContent = "Words: " + words + " / 2000";
+      wordCountEl.style.color = words > 2000 ? "#f87171" : "#94a3b8";
+    }
+
+    storyBodyEl.addEventListener("input", updateWordCount);
 
     async function loadPage() {
       const res = await fetch("/api/page?slug=" + encodeURIComponent(pageEl.value));
@@ -282,7 +510,121 @@ function renderAdminPage() {
     });
 
     pageEl.addEventListener("change", loadPage);
+
+    function resetStoryForm() {
+      storySlugEl.value = "";
+      storyTitleEl.value = "";
+      storyHeadingEl.value = "";
+      storyImageEl.value = "";
+      storyBodyEl.value = "";
+      updateWordCount();
+    }
+
+    document.getElementById("clearStory").addEventListener("click", () => {
+      resetStoryForm();
+      storyMsgEl.textContent = "";
+    });
+
+    async function loadStoriesAdmin() {
+      try {
+        const res = await fetch("/api/stories");
+        const data = await res.json();
+        const items = Array.isArray(data.stories) ? data.stories : [];
+        if (!items.length) {
+          storiesListEl.innerHTML = "<p class='meta'>Koi story save nahi hai.</p>";
+          return;
+        }
+        storiesListEl.innerHTML = items
+          .map((st) => {
+            const sSlug = encodeURIComponent(st.slug);
+            return \`
+              <div class="story-item">
+                <div>
+                  <strong>\${st.title}</strong><br />
+                  <span class="meta">/story?slug=\${st.slug}</span>
+                </div>
+                <div>
+                  <button type="button" class="secondary" onclick="editStory('\${sSlug}')">Edit</button>
+                  <button type="button" class="danger" onclick="deleteStory('\${sSlug}')">Delete</button>
+                </div>
+              </div>
+            \`;
+          })
+          .join("");
+      } catch {
+        storiesListEl.innerHTML = "<p class='meta'>Stories load nahi ho payin.</p>";
+      }
+    }
+
+    window.editStory = async function (encodedSlug) {
+      storyMsgEl.textContent = "Loading story...";
+      const res = await fetch("/api/stories?slug=" + encodedSlug);
+      const data = await res.json();
+      if (!res.ok || !data.story) {
+        storyMsgEl.textContent = data.error || "Story nahi mili.";
+        return;
+      }
+      storySlugEl.value = data.story.slug || "";
+      storyTitleEl.value = data.story.title || "";
+      storyHeadingEl.value = data.story.heading || "";
+      storyImageEl.value = data.story.imageUrl || "";
+      storyBodyEl.value = data.story.body || "";
+      updateWordCount();
+      storyMsgEl.textContent = "Editing: " + data.story.title;
+      storyTitleEl.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteStory = async function (encodedSlug) {
+      if (!passEl.value) {
+        storyMsgEl.textContent = "Pehle upar Admin Password dalein.";
+        return;
+      }
+      const res = await fetch("/api/stories?slug=" + encodedSlug, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: passEl.value })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        storyMsgEl.textContent = data.error || "Delete nahi ho paya.";
+        return;
+      }
+      if (storySlugEl.value === decodeURIComponent(encodedSlug)) {
+        resetStoryForm();
+      }
+      storyMsgEl.textContent = "Story delete ho gayi.";
+      loadStoriesAdmin();
+    };
+
+    document.getElementById("publishStory").addEventListener("click", async () => {
+      storyMsgEl.textContent = "Saving story...";
+      const res = await fetch("/api/stories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          password: passEl.value,
+          slug: storySlugEl.value,
+          title: storyTitleEl.value,
+          heading: storyHeadingEl.value,
+          imageUrl: storyImageEl.value,
+          body: storyBodyEl.value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        storyMsgEl.textContent = data.error || "Publish karne me error aaya.";
+        return;
+      }
+      storySlugEl.value = data.story.slug;
+      storyMsgEl.innerHTML =
+        "Published! <a href='/story?slug=" +
+        encodeURIComponent(data.story.slug) +
+        "' target='_blank' style='color:#6ee7b7;'>Story Dekhein</a>";
+      loadStoriesAdmin();
+    });
+
     loadPage();
+    loadStoriesAdmin();
   </script>
 </body>
 </html>`;
@@ -316,6 +658,159 @@ export default {
           ...cookieHeaders
         }
       });
+    }
+
+    if (pathname === "/stories" && request.method === "GET") {
+      const list = await getStoriesIndex(env.PAGES_KV);
+      return new Response(renderStoriesListPage(list), {
+        headers: {
+          "Content-Type": "text/html; charset=UTF-8",
+          ...cookieHeaders
+        }
+      });
+    }
+
+    if (pathname === "/story" && request.method === "GET") {
+      const slug = makeSlug(url.searchParams.get("slug") || "");
+      const rawStory = env.PAGES_KV ? await env.PAGES_KV.get(`story:${slug}`) : null;
+      let story = null;
+      if (rawStory) {
+        try {
+          story = JSON.parse(rawStory);
+        } catch {
+          story = null;
+        }
+      }
+      return new Response(renderSingleStoryPage(story), {
+        status: story ? 200 : 404,
+        headers: {
+          "Content-Type": "text/html; charset=UTF-8",
+          ...cookieHeaders
+        }
+      });
+    }
+
+    if (pathname === "/api/stories" && request.method === "GET") {
+      const slugParam = url.searchParams.get("slug");
+      if (slugParam) {
+        const slug = makeSlug(slugParam);
+        const rawStory = env.PAGES_KV ? await env.PAGES_KV.get(`story:${slug}`) : null;
+        if (!rawStory) {
+          return Response.json({ error: "Story not found" }, { status: 404, headers: cookieHeaders });
+        }
+        return Response.json({ story: JSON.parse(rawStory) }, { headers: cookieHeaders });
+      }
+      const list = await getStoriesIndex(env.PAGES_KV);
+      return Response.json({ stories: list }, { headers: cookieHeaders });
+    }
+
+    if (pathname === "/api/stories" && request.method === "POST") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        return Response.json({ error: "Invalid JSON" }, { status: 400, headers: cookieHeaders });
+      }
+
+      const { password, title, heading, imageUrl, body: storyText, slug: inputSlug } = body;
+      if (!env.ADMIN_PASSWORD || password !== env.ADMIN_PASSWORD) {
+        return Response.json({ error: "Wrong password" }, { status: 401, headers: cookieHeaders });
+      }
+      if (!env.PAGES_KV) {
+        return Response.json({ error: "PAGES_KV binding missing" }, { status: 500, headers: cookieHeaders });
+      }
+
+      const cleanTitle = String(title || "").trim();
+      const cleanHeading = String(heading || "").trim();
+      const cleanBody = String(storyText || "").trim();
+      const rawImg = String(imageUrl || "").trim();
+      const safeImg = sanitizeImageUrl(rawImg);
+
+      if (!cleanTitle) {
+        return Response.json({ error: "Story title zaroori hai." }, { status: 400, headers: cookieHeaders });
+      }
+      if (!cleanBody) {
+        return Response.json({ error: "Story content khali nahi ho sakta." }, { status: 400, headers: cookieHeaders });
+      }
+      if (rawImg && !safeImg) {
+        return Response.json({ error: "Image URL valid http:// ya https:// link hona chahiye." }, { status: 400, headers: cookieHeaders });
+      }
+
+      const words = countWords(cleanBody);
+      if (words > MAX_STORY_WORDS) {
+        return Response.json(
+          { error: `Story ${MAX_STORY_WORDS} words se zyada nahi ho sakti. Abhi ${words} words hain.` },
+          { status: 400, headers: cookieHeaders }
+        );
+      }
+
+      const slug = inputSlug ? makeSlug(inputSlug) : makeSlug(`${cleanTitle}-${Date.now().toString().slice(-4)}`);
+      const existingRaw = await env.PAGES_KV.get(`story:${slug}`);
+      let createdAt = new Date().toISOString();
+      if (existingRaw) {
+        try {
+          const prev = JSON.parse(existingRaw);
+          if (prev.createdAt) createdAt = prev.createdAt;
+        } catch {}
+      }
+
+      const storyObj = {
+        slug,
+        title: cleanTitle,
+        heading: cleanHeading,
+        imageUrl: safeImg,
+        body: cleanBody,
+        wordCount: words,
+        createdAt,
+        updatedAt: new Date().toISOString()
+      };
+
+      await env.PAGES_KV.put(`story:${slug}`, JSON.stringify(storyObj));
+
+      const currentIndex = await getStoriesIndex(env.PAGES_KV);
+      const summaryItem = {
+        slug: storyObj.slug,
+        title: storyObj.title,
+        heading: storyObj.heading,
+        imageUrl: storyObj.imageUrl,
+        body: storyObj.body.slice(0, 220),
+        updatedAt: storyObj.updatedAt
+      };
+      const filtered = currentIndex.filter((item) => item.slug !== slug);
+      filtered.unshift(summaryItem);
+      await saveStoriesIndex(env.PAGES_KV, filtered.slice(0, 200));
+
+      return Response.json({ ok: true, story: storyObj }, { headers: cookieHeaders });
+    }
+
+    if (pathname === "/api/stories" && request.method === "DELETE") {
+      let body = {};
+      try {
+        body = await request.json();
+      } catch {
+        body = {};
+      }
+      const password = body.password || url.searchParams.get("password") || "";
+      if (!env.ADMIN_PASSWORD || password !== env.ADMIN_PASSWORD) {
+        return Response.json({ error: "Wrong password" }, { status: 401, headers: cookieHeaders });
+      }
+      if (!env.PAGES_KV) {
+        return Response.json({ error: "PAGES_KV binding missing" }, { status: 500, headers: cookieHeaders });
+      }
+
+      const slug = makeSlug(url.searchParams.get("slug") || body.slug || "");
+      if (!slug) {
+        return Response.json({ error: "Slug required" }, { status: 400, headers: cookieHeaders });
+      }
+
+      await env.PAGES_KV.delete(`story:${slug}`);
+      const currentIndex = await getStoriesIndex(env.PAGES_KV);
+      await saveStoriesIndex(
+        env.PAGES_KV,
+        currentIndex.filter((item) => item.slug !== slug)
+      );
+
+      return Response.json({ ok: true }, { headers: cookieHeaders });
     }
 
     if (pathname === "/api/assess" && request.method === "GET") {
