@@ -62,6 +62,7 @@
     }
     nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
     nav a:hover { color: var(--primary); }
+    nav a.ai-link { color: var(--primary); font-weight: 700; }
     .hero {
       max-width: 960px;
       margin: 22px auto 14px;
@@ -73,6 +74,17 @@
     }
     .hero h1 { font-size: 1.7rem; margin-bottom: 8px; }
     .hero p { color: var(--muted); margin-bottom: 16px; }
+    .hero-ai-btn {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 9px 18px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
     .search-box {
       max-width: 540px;
       margin: 0 auto;
@@ -180,17 +192,6 @@
       font-weight: 600;
       font-size: 0.9rem;
     }
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-    }
-    details:last-child { border-bottom: none; }
-    summary {
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--text);
-    }
-    details p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
     footer {
       max-width: 960px;
       margin: 28px auto 34px;
@@ -216,6 +217,7 @@
       <a class="brand" href="/">Universal AI Learning</a>
       <nav>
         <a href="/">Home</a>
+        <a class="ai-link" href="/assessment">AI Assessment</a>
         <a href="#articles">Study Notes</a>
         <a href="#qa">Quick Q&amp;A</a>
         <a href="/world-gk-part-1.html">World GK 1</a>
@@ -243,9 +245,9 @@
         <a href="/english-part-3.html">English 3</a>
         <a href="/english-part-4.html">English 4</a>
         <a href="/english-part-5.html">English 5</a>
-        <a href="/about.html">About Us</a>
-        <a href="/contact.html">Contact Us</a>
-        <a href="/admin-pages.html">Admin Edit</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/admin">Admin Panel</a>
       </nav>
     </div>
   </header>
@@ -253,6 +255,7 @@
   <section class="hero">
     <h1>Free Study Notes &amp; Q&amp;A</h1>
     <p>Bina kisi login ya limit ke World GK, Science, Hindi, Math aur English ke aasan notes aur sawal-jawab padhein.</p>
+    <a class="hero-ai-btn" href="/assessment">Try AI Assessment (1–2 Free Questions) &rarr;</a>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Topic search karein... (jaise World GK, Science, Sandhi, Samas, Math, English)" />
     </div>
@@ -269,6 +272,15 @@
   <main>
     <h2 class="section-title" id="articles">Latest Study Sections</h2>
     <div class="grid" id="articleGrid">
+      <div class="card" data-cat="World GK">
+        <div>
+          <span class="tag">AI Tool</span>
+          <h2>Cloudflare AI Assessment</h2>
+          <p>Apna question poochein aur instant AI answer paayein (har visitor ke liye 1–2 questions limit).</p>
+        </div>
+        <a class="read-btn" href="/assessment">AI Assessment Kholein &rarr;</a>
+      </div>
+
       <div class="card" data-cat="World GK">
         <div>
           <span class="tag">World GK</span>
@@ -496,10 +508,11 @@
     </div>
 
     <section class="qa-box" id="qa">
-      <h2 class="section-title" style="margin-top:0;">Instant Study Q&amp;A (Bina API Key)</h2>
+      <h2 class="section-title" style="margin-top:0;">AI Assessment &amp; Instant Study Q&amp;A</h2>
       <div class="qa-banner">
-        <p><strong>World GK, Science, Hindi, Math &amp; English Q&amp;A Banks</strong> ke click-to-reveal sawal-jawab aur search ke liye full page kholein.</p>
+        <p><strong>AI Assessment</strong> me 1–2 sawal poochein ya niche <strong>Q&amp;A Banks</strong> kholein.</p>
         <div class="qa-actions">
+          <a class="open-qa-btn" href="/assessment">AI Assessment &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-1.html">World GK 1 (1&ndash;200) &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-2.html">World GK 2 (201&ndash;400) &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-3.html">World GK 3 (401&ndash;600) &rarr;</a>
@@ -527,27 +540,17 @@
           <a class="open-qa-btn" href="/english-part-5.html">English 5 (801&ndash;1000) &rarr;</a>
         </div>
       </div>
-
-      <details>
-        <summary>World GK, Science, Hindi, Math aur English ke sabhi bhag kahan milenge?</summary>
-        <p>Upar diye gaye buttons ya cards se World GK Part 1 se 5, Science Part 1 se 5, Hindi Part 1 se 5, Math Part 1 se 5 aur English Part 1 se 5 seedha khole ja sakte hain.</p>
-      </details>
-
-      <details>
-        <summary>Sandhi aur Samas me mukhya antar kya hai?</summary>
-        <p>Sandhi me do varnon (dhvaniyon) ka mel hota hai, jabki Samas me do ya adhik shabdon ka mel karke naya samast-pad banta hai.</p>
-      </details>
     </section>
   </main>
 
   <footer>
     <div class="footer-links">
-      <a href="/about.html">About Us</a>
-      <a href="/contact.html">Contact Us</a>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/terms.html">Terms &amp; Conditions</a>
-      <a href="/admin-pages.html">Admin Edit</a>
+      <a href="/assessment">AI Assessment</a>
+      <a href="/about">About Us</a>
+      <a href="/contact">Contact Us</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/disclaimer">Disclaimer</a>
+      <a href="/terms">Terms and Conditions</a>
     </div>
     <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
   </footer>
@@ -558,25 +561,24 @@
     const cards = document.querySelectorAll("#articleGrid .card");
     let activeCat = "all";
 
-    function filterCards() {
-      const q = searchInput.value.toLowerCase().trim();
-      cards.forEach(card => {
-        const cat = card.dataset.cat;
-        const text = card.innerText.toLowerCase();
+    function applyFilter() {
+      const q = (searchInput.value || "").trim().toLowerCase();
+      cards.forEach((card) => {
+        const cat = card.getAttribute("data-cat") || "";
+        const text = card.textContent.toLowerCase();
         const catMatch = activeCat === "all" || cat === activeCat;
         const textMatch = !q || text.includes(q);
-        card.style.display = (catMatch && textMatch) ? "" : "none";
+        card.style.display = catMatch && textMatch ? "flex" : "none";
       });
     }
 
-    searchInput.addEventListener("input", filterCards);
-
-    filterBtns.forEach(btn => {
+    searchInput.addEventListener("input", applyFilter);
+    filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
+        filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        filterCards();
+        activeCat = btn.getAttribute("data-cat") || "all";
+        applyFilter();
       });
     });
   </script>
