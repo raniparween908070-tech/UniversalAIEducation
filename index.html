@@ -157,6 +157,45 @@
       font-weight: 600;
       font-size: 0.92rem;
     }
+    .latest-stories-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 22px;
+    }
+    .latest-stories-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .latest-stories-header a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .story-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .story-card:last-child { margin-bottom: 0; }
+    .story-card img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .story-card h3 { font-size: 1.08rem; margin-bottom: 4px; color: var(--text); }
+    .story-sub { font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+    .story-excerpt { font-size: 0.93rem; color: var(--muted); margin-bottom: 10px; }
     .qa-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -218,7 +257,9 @@
       <nav>
         <a href="/">Home</a>
         <a class="ai-link" href="/assessment">AI Assessment</a>
+        <a class="ai-link" href="/stories">Stories</a>
         <a href="#articles">Study Notes</a>
+        <a href="#latest-stories">Latest Stories</a>
         <a href="#qa">Quick Q&amp;A</a>
         <a href="/world-gk-part-1.html">World GK 1</a>
         <a href="/world-gk-part-2.html">World GK 2</a>
@@ -507,12 +548,21 @@
       </div>
     </div>
 
+    <section class="latest-stories-box" id="latest-stories">
+      <div class="latest-stories-header">
+        <h2 class="section-title" style="margin:0;">Latest Education Stories</h2>
+        <a href="/stories">Sabhi Stories Dekhein &rarr;</a>
+      </div>
+      <div id="latestStoriesList">Loading latest stories...</div>
+    </section>
+
     <section class="qa-box" id="qa">
       <h2 class="section-title" style="margin-top:0;">AI Assessment &amp; Instant Study Q&amp;A</h2>
       <div class="qa-banner">
         <p><strong>AI Assessment</strong> me 1–2 sawal poochein ya niche <strong>Q&amp;A Banks</strong> kholein.</p>
         <div class="qa-actions">
           <a class="open-qa-btn" href="/assessment">AI Assessment &rarr;</a>
+          <a class="open-qa-btn" href="/stories">All Stories &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-1.html">World GK 1 (1&ndash;200) &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-2.html">World GK 2 (201&ndash;400) &rarr;</a>
           <a class="open-qa-btn" href="/world-gk-part-3.html">World GK 3 (401&ndash;600) &rarr;</a>
@@ -545,12 +595,14 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/assessment">AI Assessment</a>
       <a href="/about">About Us</a>
       <a href="/contact">Contact Us</a>
       <a href="/privacy-policy">Privacy Policy</a>
       <a href="/disclaimer">Disclaimer</a>
-      <a href="/terms">Terms and Conditions</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/stories">Stories</a>
+      <a href="/assessment">AI Assessment</a>
+      <a href="/admin">Admin Panel</a>
     </div>
     <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
   </footer>
@@ -561,26 +613,90 @@
     const cards = document.querySelectorAll("#articleGrid .card");
     let activeCat = "all";
 
-    function applyFilter() {
-      const q = (searchInput.value || "").trim().toLowerCase();
+    function filterCards() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
       cards.forEach((card) => {
         const cat = card.getAttribute("data-cat") || "";
-        const text = card.textContent.toLowerCase();
+        const text = card.innerText.toLowerCase();
         const catMatch = activeCat === "all" || cat === activeCat;
         const textMatch = !q || text.includes(q);
-        card.style.display = catMatch && textMatch ? "flex" : "none";
+        card.style.display = catMatch && textMatch ? "" : "none";
       });
     }
 
-    searchInput.addEventListener("input", applyFilter);
+    if (searchInput) {
+      searchInput.addEventListener("input", filterCards);
+    }
+
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeCat = btn.getAttribute("data-cat") || "all";
-        applyFilter();
+        filterCards();
       });
     });
+
+    (async function loadLatestStories() {
+      const container = document.getElementById("latestStoriesList");
+      if (!container) return;
+
+      function esc(str) {
+        return String(str || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function safeImg(urlStr) {
+        try {
+          const parsed = new URL(String(urlStr || "").trim());
+          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : "";
+        } catch {
+          return "";
+        }
+      }
+
+      try {
+        const res = await fetch("/api/stories");
+        const data = await res.json();
+        const list = Array.isArray(data.stories) ? data.stories : [];
+
+        if (!list.length) {
+          container.innerHTML = "<p class='story-excerpt'>Abhi koi story publish nahi hui hai.</p>";
+          return;
+        }
+
+        container.innerHTML = list
+          .slice(0, 6)
+          .map((st) => {
+            const imgUrl = safeImg(st.imageUrl);
+            const imgHtml = imgUrl
+              ? `<img src="${esc(imgUrl)}" alt="${esc(st.title)}" />`
+              : "";
+            const subHtml = st.heading
+              ? `<div class="story-sub">${esc(st.heading)}</div>`
+              : "";
+            const rawExcerpt = String(st.body || "").trim();
+            const excerpt = esc(rawExcerpt.slice(0, 170)) + (rawExcerpt.length > 170 ? "..." : "");
+            const slugParam = encodeURIComponent(st.slug || "");
+
+            return `
+              <article class="story-card">
+                ${imgHtml}
+                <h3>${esc(st.title)}</h3>
+                ${subHtml}
+                <p class="story-excerpt">${excerpt}</p>
+                <a class="read-btn" href="/story?slug=${slugParam}">Poori Story Padhein &rarr;</a>
+              </article>
+            `;
+          })
+          .join("");
+      } catch {
+        container.innerHTML = "<p class='story-excerpt'>Latest stories load nahi ho payin.</p>";
+      }
+    })();
   </script>
 </body>
 </html>
