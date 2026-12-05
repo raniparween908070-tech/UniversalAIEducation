@@ -52,14 +52,28 @@ export default function App() {
         <div className={`border-b px-4 py-2 text-sm ${darkMode ? 'bg-slate-900/90 border-slate-800 text-slate-200' : 'bg-teal-50 border-teal-200 text-slate-800'}`}>
           <div className="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
             <span>
-              <strong>Science Q&amp;A Part 1A</strong> (Q1–Q195 click-to-reveal notes)
+              <strong>Science Q&amp;A Banks</strong> (Part 1A, Part 2A &amp; Part 2B Q401–Q500)
             </span>
-            <a
-              href="/science-part-1a.html"
-              className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
-            >
-              Science Part 1A Kholein →
-            </a>
+            <div className="flex items-center flex-wrap gap-2">
+              <a
+                href="/science-part-1a.html"
+                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
+              >
+                Part 1A →
+              </a>
+              <a
+                href="/science-part-2a.html"
+                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
+              >
+                Part 2A →
+              </a>
+              <a
+                href="/science-part-2b.html"
+                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
+              >
+                Part 2B (401–500) →
+              </a>
+            </div>
           </div>
         </div>
 
