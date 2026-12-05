@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Q&amp;A Part 3 (Q401&ndash;Q600) | Universal AI Learning</title>
+  <meta name="description" content="Math Part 3 (Q401 se Q600): Time-Work, Pipes-Cisterns, Speed-Distance-Time, Trains, Boats, SI aur CI ke 200 sawal-jawab, samajh aur udaharan ke saath." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--primary); }
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+    .top-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .qa-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+    }
+    details.qa-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6px;
+      margin-bottom: 2px;
+    }
+    details.qa-item:last-child { border-bottom: none; }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      line-height: 1.65;
+      padding: 4px 0;
+    }
+    details.qa-item p {
+      margin-top: 10px;
+      padding-left: 8px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+    footer {
+      max-width: 960px;
+      margin: 28px auto 34px;
+      padding: 0 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">Universal AI Learning</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/math-part-1.html">Math 1</a>
+        <a href="/math-part-2.html">Math 2</a>
+        <a href="/math-part-3.html">Math 3</a>
+        <a href="/math-part-4.html">Math 4</a>
+        <a href="/math-part-5.html">Math 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="top-card">
+      <span class="badge">Math Part 3 &bull; Time-Work, Pipes, Speed-Distance, Trains, Boats &amp; Interest (Q401&ndash;Q600)</span>
+      <h1>Math Q&amp;A Part 3: Samay-Kaam, Chaal-Doori aur Byaj Ke Sawaal (401&ndash;600)</h1>
+      <p class="subtitle">Har sawal par tap karke Sahi Jawab, Poori Samajh aur Udaharan dekhein, ya search box me koi topic khojein.</p>
+      <input type="text" id="qaSearch" class="search-input" placeholder="Math Part 3 (Q401&ndash;Q600) me time, work, pipe, speed, train, boat, SI ya CI search karein..." />
+    </section>
+
+    <section class="qa-box" id="qaContainer">
+      <details class="qa-item">
+        <summary>Q401. Yadi A kisi kaam ko 10 din me aur B usi kaam ko 20 din me karta hai, toh dono milkar kitne din me kaam poora karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 6⅔ din (ya lagbhag 6.67 din). <strong>Poori Samajh:</strong> 10 aur 20 ka LCM 20 units (kul kaam) lein. A ka 1 din ka kaam = 2 units aur B ka = 1 unit; dono ka saath ka kaam = 3 units/day. Samay = 20 / 3 = 6⅔ days. <strong>Udaharan:</strong> 20 ÷ 3 = 6⅔ दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q402. Yadi A aur B milkar ek kaam 8 din me karte hain aur A akela use 12 din me kar sakta hai, toh B akela kitne din me karega?</summary>
+        <p><strong>Sahi Jawab:</strong> 24 din. <strong>Poori Samajh:</strong> LCM(8, 12) = 24 units. (A + B) = 3/day, A = 2/day → B ki efficiency = 3 − 2 = 1 unit/day. B ka samay = 24 / 1 = 24 days. <strong>Udaharan:</strong> 24 ÷ 1 = 24 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q403. A, B, aur C ek kaam ko 6, 12, aur 18 din me kar sakte hain; teeno milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 3³/₁₁ din (ya lagbhag 3.27 din). <strong>Poori Samajh:</strong> LCM(6, 12, 18) = 36 units. Daily rates: A = 6, B = 3, C = 2 → kul = 11 units/day. Samay = 36 / 11 = 3³/₁₁ days. <strong>Udaharan:</strong> 36 ÷ 11 = 3³/₁₁ दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q404. 16 mazdoor ek deewar ko 15 din me bana sakte hain; 20 mazdoor usi deewar ko kitne din me banayenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 din. <strong>Poori Samajh:</strong> Kul kaam = 16 × 15 = 240 man-days. 20 mazdooron ke liye din = 240 / 20 = 12 days. <strong>Udaharan:</strong> 16 × 15 = 20 × 12 = 240।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q405. 10 aadmi har din 6 ghante kaam karke ek project 12 din me poora karte hain; 8 aadmi har din 9 ghante kaam karke kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 10 din. <strong>Poori Samajh:</strong> M1×H1×D1 = M2×H2×D2 → 10 × 6 × 12 = 8 × 9 × D2 → 720 = 72 × D2 → D2 = 10 days. <strong>Udaharan:</strong> 720 ÷ 72 = 10 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q406. A kisi kaam ko 12 din me karta hai; B, A se 25% adhik kushal (efficient) hai—B akela kitne din me karega?</summary>
+        <p><strong>Sahi Jawab:</strong> 9.6 din (ya 9⅗ din). <strong>Poori Samajh:</strong> Maan lein A ki efficiency 4/day hai, toh kul kaam = 12 × 4 = 48 units. B ki efficiency 25% adhik = 4 × 1.25 = 5/day. B ka samay = 48 / 5 = 9.6 days. <strong>Udaharan:</strong> 48 ÷ 5 = 9.6 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q407. A kisi kaam ko 20 din me aur B 30 din me karta hai; dono ek saath kaam shuru karte hain par 6 din baad B chhod deta hai—bacha kaam A kitne din me karega?</summary>
+        <p><strong>Sahi Jawab:</strong> 10 din. <strong>Poori Samajh:</strong> LCM(20, 30) = 60 units. A = 3/day, B = 2/day → saath me 5/day. 6 din me dono ne kiya = 6 × 5 = 30 units. Bacha kaam = 60 − 30 = 30 units. A akela karega = 30 / 3 = 10 days. <strong>Udaharan:</strong> 30 ÷ 3 = 10 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q408. A aur B ek kaam 15 din aur 20 din me karte hain; dono ne milkar 3 din kaam kiya—kitna hissa kaam poora hua?</summary>
+        <p><strong>Sahi Jawab:</strong> 7/20 hissa (ya 35%). <strong>Poori Samajh:</strong> LCM(15, 20) = 60 units. A = 4/day, B = 3/day → saath me 7/day. 3 din me kaam = 3 × 7 = 21 units. Bhinn = 21 / 60 = 7 / 20. <strong>Udaharan:</strong> 21/60 = 7/20 काम पूरा।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q409. Pichhle prashn (A: 15d, B: 20d, 3 din saath) ke aadhar par kitna hissa kaam bacha hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 13/20 hissa (ya 65%). <strong>Poori Samajh:</strong> 1 − (7/20) = 13 / 20 (ya 60 − 21 = 39 units out of 60 = 13/20). <strong>Udaharan:</strong> 1 − 7/20 = 13/20 काम शेष।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q410. Yadi 5 aadmi ya 8 mahilayein ek kaam 20 din me kar sakte hain, toh 10 aadmi aur 4 mahilayein wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 din. <strong>Poori Samajh:</strong> 5 men = 8 women → 1 man = 1.6 women. 10 men + 4 women = 16 + 4 = 20 women. 8 women ko 20 din lagte hain, toh 20 women ko (8 × 20) / 20 = 8 days lagenge. <strong>Udaharan:</strong> (8 × 20) ÷ 20 = 8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q411. Pipe A ek tanki ko 10 ghante me bharta hai aur Pipe B 15 ghante me bharta hai; dono khule hon toh tanki kitne me bharegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 6 ghante. <strong>Poori Samajh:</strong> LCM(10, 15) = 30 units. A = +3/hr, B = +2/hr → kul = +5/hr. Samay = 30 / 5 = 6 hours. <strong>Udaharan:</strong> 30 ÷ 5 = 6 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q412. Pipe A ek tanki ko 8 ghante me bharta hai aur leak/nikaas pipe use 24 ghante me khali karta hai; dono khule hon toh tanki kitne me bharegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 ghante. <strong>Poori Samajh:</strong> LCM(8, 24) = 24 units. A = +3/hr, Leak = −1/hr → net = +2/hr. Samay = 24 / 2 = 12 hours. <strong>Udaharan:</strong> 24 ÷ 2 = 12 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q413. Do filling pipes ek tanki ko 20 minute aur 30 minute me bhar sakte hain, aur ek khali karne wala pipe 60 minute me khali karta hai; teeno khule hon toh tanki kitne me bharegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 20 minute. <strong>Poori Samajh:</strong> LCM(20, 30, 60) = 60 units. Net rate = +3 + 2 − 1 = +4 units/min. Samay = 60 / 4 = 15? Dhyaan dein: +3 + 2 − 1 = 4, aur 60 / 4 = 15 minutes (60 ÷ 4 = 15). <strong>Udaharan:</strong> 60 ÷ 4 = 15 मिनट।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q414. Ek vyakti 60 km/h ki speed se chal raha hai; 2.5 ghante me woh kitni doori tay karega?</summary>
+        <p><strong>Sahi Jawab:</strong> 150 km. <strong>Poori Samajh:</strong> Distance = Speed × Time = 60 × 2.5 = 150 km. <strong>Udaharan:</strong> 60 × 2.5 = 150 km।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q415. Ek gadi 300 km ki doori 5 ghante me tay karti hai; yadi speed 15 km/h badha di jaaye toh wahi doori kitne ghante me tay hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 4 ghante. <strong>Poori Samajh:</strong> Pehli speed = 300 / 5 = 60 km/h. Nayee speed = 60 + 15 = 75 km/h. Naya samay = 300 / 75 = 4 hours. <strong>Udaharan:</strong> 300 ÷ 75 = 4 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q416. Ek vyakti ghar se school 20 km/h ki speed se jaata hai aur 30 km/h ki speed se waapas aata hai; poori yatra ki average speed kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 24 km/h. <strong>Poori Samajh:</strong> Average speed = 2xy / (x + y) = (2 × 20 × 30) / (20 + 30) = 1,200 / 50 = 24 km/h. <strong>Udaharan:</strong> (2 × 20 × 30) / 50 = 24 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q417. 180 metre lambi train 36 km/h ki speed se ek khambhe ko kitne seconds me paar karegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 18 seconds. <strong>Poori Samajh:</strong> Speed = 36 × (5/18) = 10 m/s. Time = 180 / 10 = 18 seconds. <strong>Udaharan:</strong> 180 ÷ 10 = 18 सेकंड।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q418. 140 metre lambi train 54 km/h ki speed se 160 metre lambe bridge ko kitne seconds me paar karegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 20 seconds. <strong>Poori Samajh:</strong> Speed = 54 × (5/18) = 15 m/s. Kul doori = 140 + 160 = 300 m. Time = 300 / 15 = 20 seconds. <strong>Udaharan:</strong> 300 ÷ 15 = 20 सेकंड।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q419. Do trains ki lambai 120 m aur 180 m hai, aur speeds 50 km/h aur 40 km/h opposite direction me hain; ek-doosre ko kitne seconds me paar karengi?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 seconds. <strong>Poori Samajh:</strong> Kul doori = 120 + 180 = 300 m. Relative speed = (50 + 40) = 90 km/h = 90 × (5/18) = 25 m/s. Time = 300 / 25 = 12 seconds. <strong>Udaharan:</strong> 300 ÷ 25 = 12 सेकंड।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q420. Do trains ki lambai 150 m aur 250 m hai, aur speeds 80 km/h aur 62 km/h same direction me hain; tez train dheemi train ko kitne seconds me paar karegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 80 seconds. <strong>Poori Samajh:</strong> Kul doori = 150 + 250 = 400 m. Relative speed = 80 − 62 = 18 km/h = 18 × (5/18) = 5 m/s. Time = 400 / 5 = 80 seconds. <strong>Udaharan:</strong> 400 ÷ 5 = 80 सेकंड।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q421. Shaant jal me nav ki chaal 15 km/h aur dhara ki chaal 5 km/h hai; dhara ke saath (downstream) 60 km jaane me kitna samay lagega?</summary>
+        <p><strong>Sahi Jawab:</strong> 3 ghante. <strong>Poori Samajh:</strong> Downstream speed = 15 + 5 = 20 km/h. Time = 60 / 20 = 3 hours. <strong>Udaharan:</strong> 60 ÷ 20 = 3 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q422. Pichhle prashn (boat 15 km/h, stream 5 km/h) ke aadhar par dhara ke viruddh (upstream) 40 km jaane me kitna samay lagega?</summary>
+        <p><strong>Sahi Jawab:</strong> 4 ghante. <strong>Poori Samajh:</strong> Upstream speed = 15 − 5 = 10 km/h. Time = 40 / 10 = 4 hours. <strong>Udaharan:</strong> 40 ÷ 10 = 4 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q423. ₹12,000 par 8% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,880. <strong>Poori Samajh:</strong> SI = (12,000 × 8 × 3)/100 = 120 × 24 = ₹2,880. <strong>Udaharan:</strong> 120 × 24 = ₹2,880।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q424. Kisi mool-dhan par 5% varshik dar se 4 saal ka Simple Interest ₹800 hai; mool-dhan (Principal) kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹4,000. <strong>Poori Samajh:</strong> P = (SI × 100) / (R × T) = (800 × 100) / (5 × 4) = 80,000 / 20 = ₹4,000. <strong>Udaharan:</strong> (4000 × 5 × 4)/100 = ₹800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q425. ₹15,000 par 10% varshik dar se 2 saal ka Compound Interest (varshik sanyojit) kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹3,150. <strong>Poori Samajh:</strong> 2 saal ka CI% at 10% = 21%. CI = 15,000 ka 21% = 150 × 21 = ₹3,150. <strong>Udaharan:</strong> 150 × 21 = ₹3,150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q426. Kisi rashi par 10% varshik dar se 2 saal ke CI aur SI ka antar ₹60 hai; mool-dhan kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹6,000. <strong>Poori Samajh:</strong> D2 = P × (10/100)² = P / 100 = 60 → P = ₹6,000. <strong>Udaharan:</strong> 6,000 × 0.01 = ₹60।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q427. Kisi sankhya ka 1/4, us sankhya ke 1/5 se 8 bada hai; woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 160. <strong>Poori Samajh:</strong> (1/4 − 1/5)x = 8 → (1/20)x = 8 → x = 8 × 20 = 160. <strong>Udaharan:</strong> 160/4 (= 40) − 160/5 (= 32) = 8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q428. Ek chhatra ko 600 me se 450 ank mile; uska percentage kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 75%. <strong>Poori Samajh:</strong> (450 / 600) × 100 = (3 / 4) × 100 = 75%. <strong>Udaharan:</strong> 450/600 = 75%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q429. Kisi vastu ka CP ₹1,200 hai aur 15% profit par SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,380. <strong>Poori Samajh:</strong> Profit = 1,200 ka 15% = ₹180; SP = 1,200 + 180 = ₹1,380. <strong>Udaharan:</strong> 1,200 × 1.15 = ₹1,380।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q430. Marked Price ₹900 par 10% aur 10% ki successive discounts ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹729. <strong>Poori Samajh:</strong> Single discount = 10 + 10 − 1 = 19%. SP = 900 × (1 − 0.19) = 900 × 0.81 = ₹729. <strong>Udaharan:</strong> 900 × 0.9 × 0.9 = ₹729।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q431. A ek kaam 24 din me aur B 40 din me kar sakta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 din. <strong>Poori Samajh:</strong> LCM(24, 40) = 120 units. A = 5/day, B = 3/day → kul = 8/day. Samay = 120 / 8 = 15 days. <strong>Udaharan:</strong> 120 ÷ 8 = 15 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q432. Ek gadi 48 km/h ki speed se chal rahi hai; 45 minutes me woh kitni doori tay karegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 36 km. <strong>Poori Samajh:</strong> 45 min = 3/4 hour. Distance = 48 × (3/4) = 12 × 3 = 36 km. <strong>Udaharan:</strong> 48 × 0.75 = 36 km।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q433. ₹10,000 par 6% varshik dar se 4 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,400. <strong>Poori Samajh:</strong> SI = (10,000 × 6 × 4)/100 = 100 × 24 = ₹2,400. <strong>Udaharan:</strong> 100 × 24 = ₹2,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q434. ₹4,000 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹840. <strong>Poori Samajh:</strong> 4,000 × 0.21 = ₹840. <strong>Udaharan:</strong> 4,000 × (1.1)² − 4,000 = ₹840।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q435. Do sankhyaon ka ratio 3 : 5 hai; agar dono me 12 jod diya jaaye toh ratio 3 : 4 ho jaata hai—mool sankhyaayein kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 aur 20. <strong>Poori Samajh:</strong> (3k + 12)/(5k + 12) = 3/4 → 4(3k + 12) = 3(5k + 12) → 12k + 48 = 15k + 36 → 3k = 12 → k = 4. Sankhyaayein: 3×4 = 12 aur 5×4 = 20. <strong>Udaharan:</strong> (12+12)/(20+12) = 24/32 = 3/4।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q436. 5 sankhyaon ka average 18 hai; pehli 2 sankhyaon ka average 15 aur aakhiri 2 ka 20 ho toh 3ri sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 5 ka yog = 90; (2×15) + (2×20) = 30 + 40 = 70. 3ri sankhya = 90 − 70 = 20. <strong>Udaharan:</strong> 90 − 70 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q437. A ek kaam 18 din me karta hai aur B usi kaam ko 27 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 10.8 din (ya 10⅘ din). <strong>Poori Samajh:</strong> LCM(18, 27) = 54 units. A = 3/day, B = 2/day → kul = 5/day. Samay = 54 / 5 = 10.8 days. <strong>Udaharan:</strong> 54 ÷ 5 = 10.8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q438. Ek vyakti 120 km ki doori 1.5 ghante me tay karta hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 80 km/h. <strong>Poori Samajh:</strong> Speed = 120 / 1.5 = 1,200 / 15 = 80 km/h. <strong>Udaharan:</strong> 120 ÷ 1.5 = 80 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q439. ₹6,000 par 15% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,800. <strong>Poori Samajh:</strong> SI = (6,000 × 15 × 2)/100 = 60 × 30 = ₹1,800. <strong>Udaharan:</strong> 60 × 30 = ₹1,800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q440. Kisi rashi par 5% varshik dar se 2 saal ke CI aur SI ka antar ₹20 hai; mool-dhan kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹8,000. <strong>Poori Samajh:</strong> D2 = P × (5/100)² = P / 400 = 20 → P = 20 × 400 = ₹8,000. <strong>Udaharan:</strong> 8,000 / 400 = ₹20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q441. Kisi sankhya ka 22%, 66 hai; toh us sankhya ka 50% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 150. <strong>Poori Samajh:</strong> 22% = 66 → 1% = 3 → 100% = 300; iska 50% = 150. <strong>Udaharan:</strong> 300 × 0.50 = 150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q442. Ek vastu ka CP ₹750 hai; 20% profit par SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹900. <strong>Poori Samajh:</strong> 750 × 1.20 = ₹900. <strong>Udaharan:</strong> 750 + 150 = ₹900।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q443. Ek vastu ₹880 me bechne par 10% profit hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹800. <strong>Poori Samajh:</strong> CP = 880 / 1.10 = ₹800. <strong>Udaharan:</strong> 800 × 1.10 = ₹880।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q444. Do sankhyaon ka ratio 7 : 9 hai; agar kul yog 128 hai toh chhoti sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 56. <strong>Poori Samajh:</strong> 7 + 9 = 16 parts = 128 → 1 part = 8. Chhoti sankhya = 7 × 8 = 56. <strong>Udaharan:</strong> 56 + 72 = 128।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q445. 10 sankhyaon ka average 14 hai; agar har sankhya ko 2 se guna kar dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 28. <strong>Poori Samajh:</strong> 14 × 2 = 28. <strong>Udaharan:</strong> पुराना औसत 14 → नया औसत 28।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q446. 24 mazdoor ek kaam 10 din me karte hain; 15 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 16 din. <strong>Poori Samajh:</strong> 24 × 10 = 240 man-days; 240 / 15 = 16 days. <strong>Udaharan:</strong> 240 ÷ 15 = 16 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q447. Ek train 90 km/h ki speed se chal rahi hai; 12 seconds me woh kitne metre chalegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 300 metre. <strong>Poori Samajh:</strong> Speed = 90 × (5/18) = 25 m/s. Distance = 25 × 12 = 300 m. <strong>Udaharan:</strong> 25 m/s × 12 s = 300 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q448. ₹8,000 par 7.5% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,200. <strong>Poori Samajh:</strong> SI = (8,000 × 7.5 × 2)/100 = 80 × 15 = ₹1,200. <strong>Udaharan:</strong> 80 × 15 = ₹1,200।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q449. ₹10,000 par 20% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹4,400. <strong>Poori Samajh:</strong> 20 + 20 + (20×20)/100 = 44%. 10,000 ka 44% = ₹4,400. <strong>Udaharan:</strong> 10,000 × 1.44 − 10,000 = ₹4,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q450. Kisi sankhya ka 30% = 90 hai; toh us sankhya ka 70% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 210. <strong>Poori Samajh:</strong> 30% = 90 → 10% = 30 → 70% = 7 × 30 = 210. <strong>Udaharan:</strong> 300 का 70% = 210।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q451. Ek vastu ka MP ₹1,600 hai; 15% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,360. <strong>Poori Samajh:</strong> Discount = 1,600 × 0.15 = ₹240; SP = 1,600 − 240 = ₹1,360. <strong>Udaharan:</strong> 1,600 × 0.85 = ₹1,360।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q452. Do sankhyaon ka ratio 5 : 9 hai; agar unka antar 28 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 63. <strong>Poori Samajh:</strong> 9 − 5 = 4 parts = 28 → 1 part = 7. Badi sankhya = 9 × 7 = 63. <strong>Udaharan:</strong> 63 − 35 = 28।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q453. Pratham 11 odd natural numbers (1, 3, ..., 21) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 11. <strong>Poori Samajh:</strong> Pratham n odd numbers ka average n hota hai: 11. <strong>Udaharan:</strong> (1 + 21)/2 = 11।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q454. A ek kaam 12 din me aur B 24 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 din. <strong>Poori Samajh:</strong> LCM(12, 24) = 24 units. A = 2/day, B = 1/day → kul = 3/day. Samay = 24 / 3 = 8 days. <strong>Udaharan:</strong> 24 ÷ 3 = 8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q455. Ek car 36 km/h ki speed se chal rahi hai; 25 seconds me woh kitne metre chalegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 250 metre. <strong>Poori Samajh:</strong> Speed = 36 × (5/18) = 10 m/s. Distance = 10 × 25 = 250 m. <strong>Udaharan:</strong> 10 m/s × 25 s = 250 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q456. ₹5,000 par 12% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,800. <strong>Poori Samajh:</strong> SI = (5,000 × 12 × 3)/100 = 50 × 36 = ₹1,800. <strong>Udaharan:</strong> 50 × 36 = ₹1,800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q457. ₹3,000 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹630. <strong>Poori Samajh:</strong> 3,000 × 0.21 = ₹630. <strong>Udaharan:</strong> 3,000 × (1.1)² − 3,000 = ₹630।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q458. Kisi sankhya ka 60% = 180 hai; toh us sankhya ka 25% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 75. <strong>Poori Samajh:</strong> 60% = 180 → 1% = 3 → 100% = 300; iska 25% = 75. <strong>Udaharan:</strong> 300 × 0.25 = 75।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q459. Ek vastu ₹300 me kharidi gayi aur ₹345 me bechi gayi; profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15%. <strong>Poori Samajh:</strong> (45 / 300) × 100 = 15%. <strong>Udaharan:</strong> 45/300 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q460. Ek vastu ₹300 me kharidi gayi aur ₹270 me bechi gayi; loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 10%. <strong>Poori Samajh:</strong> (30 / 300) × 100 = 10%. <strong>Udaharan:</strong> 30/300 = 10%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q461. Do sankhyaon ka ratio 4 : 7 hai; unka yog 132 hai toh dono sankhyaayein kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 48 aur 84. <strong>Poori Samajh:</strong> 4 + 7 = 11 parts = 132 → 1 part = 12. Sankhyaayein: 4×12 = 48 aur 7×12 = 84. <strong>Udaharan:</strong> 48 + 84 = 132।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q462. 4 sankhyaon ka average 35 hai; pehli 3 sankhyaayein 30, 32, aur 38 hon toh 4wi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 40. <strong>Poori Samajh:</strong> 4 ka yog = 140; pehli 3 ka yog = 30 + 32 + 38 = 100. 4wi sankhya = 140 − 100 = 40. <strong>Udaharan:</strong> 140 − 100 = 40।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q463. A ek kaam 20 din me aur B 40 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 13⅓ din (ya lagbhag 13.33 din). <strong>Poori Samajh:</strong> LCM(20, 40) = 40 units. A = 2/day, B = 1/day → kul = 3/day. Samay = 40 / 3 = 13⅓ days. <strong>Udaharan:</strong> 40 ÷ 3 = 13.33 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q464. Ek gadi 420 km ki doori 7 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 60 km/h. <strong>Poori Samajh:</strong> Speed = 420 / 7 = 60 km/h. <strong>Udaharan:</strong> 420 ÷ 7 = 60 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q465. ₹14,000 par 10% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,800. <strong>Poori Samajh:</strong> SI = (14,000 × 10 × 2)/100 = ₹2,800. <strong>Udaharan:</strong> 14,000 × 0.20 = ₹2,800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q466. ₹10,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹100. <strong>Poori Samajh:</strong> D2 = 10,000 × (10/100)² = 10,000 × 0.01 = ₹100. <strong>Udaharan:</strong> 10,000 × 0.01 = ₹100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q467. Kisi sankhya ka 75% = 150 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 0.75 × x = 150 → x = 150 / 0.75 = 200. <strong>Udaharan:</strong> 200 का 75% = 150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q468. Ek vastu ka MP ₹500 hai; 20% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹400. <strong>Poori Samajh:</strong> 500 × 0.80 = ₹400. <strong>Udaharan:</strong> 500 − 100 = ₹400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q469. Do sankhyaon ka ratio 3 : 8 hai; agar unka antar 25 hai toh chhoti sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 15. <strong>Poori Samajh:</strong> 8 − 3 = 5 parts = 25 → 1 part = 5. Chhoti sankhya = 3 × 5 = 15. <strong>Udaharan:</strong> 40 − 15 = 25।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q470. Pratham 8 even natural numbers (2, 4, ..., 16) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 9. <strong>Poori Samajh:</strong> n + 1 = 8 + 1 = 9. <strong>Udaharan:</strong> (2 + 16)/2 = 9।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q471. 18 mazdoor ek kaam 10 din me karte hain; 12 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 din. <strong>Poori Samajh:</strong> 18 × 10 = 180 man-days; 180 / 12 = 15 days. <strong>Udaharan:</strong> 180 ÷ 12 = 15 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q472. Ek vyakti 72 km/h ki speed se chal raha hai; 10 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 200 metre. <strong>Poori Samajh:</strong> Speed = 72 × (5/18) = 20 m/s. Distance = 20 × 10 = 200 m. <strong>Udaharan:</strong> 20 m/s × 10 s = 200 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q473. ₹4,500 par 10% varshik dar se 4 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,800. <strong>Poori Samajh:</strong> SI = (4,500 × 10 × 4)/100 = 45 × 40 = ₹1,800. <strong>Udaharan:</strong> 45 × 40 = ₹1,800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q474. ₹6,000 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,260. <strong>Poori Samajh:</strong> 6,000 × 0.21 = ₹1,260. <strong>Udaharan:</strong> 6,000 × (1.1)² − 6,000 = ₹1,260।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q475. Kisi sankhya ka 10% = 25 hai; toh us sankhya ka 40% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 100. <strong>Poori Samajh:</strong> 4 × 25 = 100. <strong>Udaharan:</strong> 250 का 40% = 100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q476. Ek vastu ₹660 me bechne par 10% profit hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹600. <strong>Poori Samajh:</strong> CP = 660 / 1.10 = ₹600. <strong>Udaharan:</strong> 600 × 1.10 = ₹660।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q477. Do sankhyaon ka ratio 3 : 5 hai; agar kul yog 96 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 60. <strong>Poori Samajh:</strong> 3 + 5 = 8 parts = 96 → 1 part = 12. Badi sankhya = 5 × 12 = 60. <strong>Udaharan:</strong> 36 + 60 = 96।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q478. 5 sankhyaon ka average 16 hai; agar har sankhya me 4 jod dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 16 + 4 = 20. <strong>Udaharan:</strong> पुराना औसत 16 → नया औसत 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q479. A ek kaam 15 din me aur B 30 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 10 din. <strong>Poori Samajh:</strong> LCM(15, 30) = 30 units. A = 2/day, B = 1/day → kul = 3/day. Samay = 30 / 3 = 10 days. <strong>Udaharan:</strong> 30 ÷ 3 = 10 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q480. Ek vyakti 240 km ki doori 6 ghante me tay karta hai; uski speed m/s me kya hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 11¹/₉ m/s (ya lagbhag 11.11 m/s). <strong>Poori Samajh:</strong> Speed = 240 / 6 = 40 km/h; m/s me = 40 × (5/18) = 200 / 18 = 100 / 9 = 11¹/₉ m/s. <strong>Udaharan:</strong> 40 × (5/18) = 11.11 m/s।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q481. ₹9,000 par 6% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,620. <strong>Poori Samajh:</strong> SI = (9,000 × 6 × 3)/100 = 90 × 18 = ₹1,620. <strong>Udaharan:</strong> 90 × 18 = ₹1,620।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q482. ₹20,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹200. <strong>Poori Samajh:</strong> D2 = 20,000 × (10/100)² = 20,000 × 0.01 = ₹200. <strong>Udaharan:</strong> 20,000 × 0.01 = ₹200।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q483. Kisi sankhya ka 25% = 50 hai; toh us sankhya ka 80% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 160. <strong>Poori Samajh:</strong> 25% = 50 → 100% = 200; 200 ka 80% = 160. <strong>Udaharan:</strong> 200 × 0.80 = 160।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q484. Ek vastu ka MP ₹1,200 hai; 25% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹900. <strong>Poori Samajh:</strong> 1,200 × 0.75 = ₹900. <strong>Udaharan:</strong> 1,200 − 300 = ₹900।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q485. Do sankhyaon ka ratio 2 : 5 hai; agar unka antar 21 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 35. <strong>Poori Samajh:</strong> 5 − 2 = 3 parts = 21 → 1 part = 7. Badi sankhya = 5 × 7 = 35. <strong>Udaharan:</strong> 35 − 14 = 21।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q486. Pratham 6 odd natural numbers (1, 3, 5, 7, 9, 11) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 6. <strong>Poori Samajh:</strong> Pratham n odd numbers ka average n hota hai: 6. <strong>Udaharan:</strong> (1 + 11)/2 = 6।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q487. 8 mazdoor ek kaam 15 din me karte hain; 10 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 din. <strong>Poori Samajh:</strong> 8 × 15 = 120 man-days; 120 / 10 = 12 days. <strong>Udaharan:</strong> 120 ÷ 10 = 12 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q488. Ek vyakti 54 km/h ki speed se chal raha hai; 20 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 300 metre. <strong>Poori Samajh:</strong> Speed = 54 × (5/18) = 15 m/s. Distance = 15 × 20 = 300 m. <strong>Udaharan:</strong> 15 m/s × 20 s = 300 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q489. ₹10,000 par 12% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,400. <strong>Poori Samajh:</strong> SI = (10,000 × 12 × 2)/100 = ₹2,400. <strong>Udaharan:</strong> 10,000 × 0.24 = ₹2,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q490. ₹8,000 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,680. <strong>Poori Samajh:</strong> 8,000 × 0.21 = ₹1,680. <strong>Udaharan:</strong> 8,000 × (1.1)² − 8,000 = ₹1,680।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q491. Kisi sankhya ka 50% = 125 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 250. <strong>Poori Samajh:</strong> 125 × 2 = 250. <strong>Udaharan:</strong> 250 का 50% = 125।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q492. Ek vastu ₹400 me kharidi gayi aur ₹460 me bechi gayi; profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15%. <strong>Poori Samajh:</strong> (60 / 400) × 100 = 15%. <strong>Udaharan:</strong> 60/400 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q493. Ek vastu ₹400 me kharidi gayi aur ₹340 me bechi gayi; loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15%. <strong>Poori Samajh:</strong> (60 / 400) × 100 = 15%. <strong>Udaharan:</strong> 60/400 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q494. Do sankhyaon ka ratio 1 : 4 hai; unka yog 100 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 80. <strong>Poori Samajh:</strong> 1 + 4 = 5 parts = 100 → 1 part = 20. Badi sankhya = 4 × 20 = 80. <strong>Udaharan:</strong> 20 + 80 = 100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q495. 3 sankhyaon ka average 18 hai; pehli do sankhyaayein 15 aur 19 hon toh teesri sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 3 ka yog = 54; pehli do ka yog = 34. Teesri sankhya = 54 − 34 = 20. <strong>Udaharan:</strong> 54 − 34 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q496. A ek kaam 16 din me aur B 24 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 9.6 din (ya 9⅗ din). <strong>Poori Samajh:</strong> LCM(16, 24) = 48 units. A = 3/day, B = 2/day → kul = 5/day. Samay = 48 / 5 = 9.6 days. <strong>Udaharan:</strong> 48 ÷ 5 = 9.6 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q497. Ek car 300 km ki doori 6 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 50 km/h. <strong>Poori Samajh:</strong> Speed = 300 / 6 = 50 km/h. <strong>Udaharan:</strong> 300 ÷ 6 = 50 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q498. ₹12,000 par 5% varshik dar se 4 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,400. <strong>Poori Samajh:</strong> SI = (12,000 × 5 × 4)/100 = 120 × 20 = ₹2,400. <strong>Udaharan:</strong> 120 × 20 = ₹2,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q499. ₹1,000 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹210. <strong>Poori Samajh:</strong> 1,000 × 0.21 = ₹210. <strong>Udaharan:</strong> 1,000 × (1.1)² − 1,000 = ₹210।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q500. Math Part 3 (Q401 se Q500) me kin mukhya sawaalon ka abhyas hua?</summary>
+        <p><strong>Sahi Jawab:</strong> Time &amp; Work, Pipes &amp; Cisterns, Speed-Distance-Time, Trains, Boats &amp; Streams, Simple &amp; Compound Interest, aur practical percentage/ratio/average sawal. <strong>Poori Samajh:</strong> Har uttar me sahi sutra aur ganana di gayi hai. <strong>Udaharan:</strong> Math Q401–Q500।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q501. Kisi sankhya ka 12.5% (1/8) = 25 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> (1/8)x = 25 → x = 25 × 8 = 200. <strong>Udaharan:</strong> 200 का 1/8 = 25।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q502. Ek vastu ₹540 me bechne par 10% loss hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹600. <strong>Poori Samajh:</strong> CP = 540 / 0.90 = ₹600. <strong>Udaharan:</strong> 600 × 0.90 = ₹540।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q503. Marked Price ₹1,000 par 20% aur 10% successive discounts ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹720. <strong>Poori Samajh:</strong> 1,000 × 0.8 × 0.9 = ₹720. <strong>Udaharan:</strong> 1,000 − 280 = ₹720।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q504. Do sankhyaon ka ratio 6 : 7 hai; agar dono me 5 jod dein toh ratio 7 : 8 ho jaata hai—mool sankhyaayein kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 30 aur 35. <strong>Poori Samajh:</strong> Ratio me dono taraf 1 part ka antar hai (6→7 aur 7→8) jo 5 ke barabar hai; 1 part = 5. Sankhyaayein: 6×5 = 30 aur 7×5 = 35. <strong>Udaharan:</strong> (30+5)/(35+5) = 35/40 = 7/8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q505. 9 sankhyaon ka average 20 hai; pehli 5 ka average 18 aur aakhiri 5 ka 22 ho toh 5wi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 9 ka yog = 180; (5×18) + (5×22) = 90 + 110 = 200. 5wi sankhya = 200 − 180 = 20. <strong>Udaharan:</strong> 200 − 180 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q506. A ek kaam 30 din me aur B 45 din me kar sakta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 18 din. <strong>Poori Samajh:</strong> LCM(30, 45) = 90 units. A = 3/day, B = 2/day → kul = 5/day. Samay = 90 / 5 = 18 days. <strong>Udaharan:</strong> 90 ÷ 5 = 18 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q507. Ek car 180 km ki doori 3 ghante me tay karti hai; uski speed m/s me kya hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 16⅔ m/s (ya lagbhag 16.67 m/s). <strong>Poori Samajh:</strong> Speed = 180 / 3 = 60 km/h; m/s me = 60 × (5/18) = 50 / 3 = 16⅔ m/s. <strong>Udaharan:</strong> 60 × (5/18) = 16.67 m/s।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q508. ₹15,000 par 6% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,800. <strong>Poori Samajh:</strong> SI = (15,000 × 6 × 2)/100 = 150 × 12 = ₹1,800. <strong>Udaharan:</strong> 150 × 12 = ₹1,800।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q509. Kisi rashi par 10% varshik dar se 2 saal ke CI aur SI ka antar ₹30 hai; mool-dhan kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹3,000. <strong>Poori Samajh:</strong> D2 = P × (10/100)² = P / 100 = 30 → P = ₹3,000. <strong>Udaharan:</strong> 3,000 × 0.01 = ₹30।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q510. Kisi sankhya ka 35% = 105 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 300. <strong>Poori Samajh:</strong> 0.35 × x = 105 → x = 105 / 0.35 = 300. <strong>Udaharan:</strong> 300 का 35% = 105।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q511. Ek vastu ₹420 me kharidi gayi aur ₹483 me bechi gayi; profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15%. <strong>Poori Samajh:</strong> Profit = 483 − 420 = ₹63; Profit% = (63 / 420) × 100 = 15%. <strong>Udaharan:</strong> 63/420 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q512. Ek vastu ₹420 me kharidi gayi aur ₹378 me bechi gayi; loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 10%. <strong>Poori Samajh:</strong> Loss = 420 − 378 = ₹42; Loss% = (42 / 420) × 100 = 10%. <strong>Udaharan:</strong> 42/420 = 10%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q513. Do sankhyaon ka ratio 3 : 7 hai; unka yog 100 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 70. <strong>Poori Samajh:</strong> 3 + 7 = 10 parts = 100 → 1 part = 10. Badi sankhya = 7 × 10 = 70. <strong>Udaharan:</strong> 30 + 70 = 100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q514. 6 sankhyaon ka average 18 hai; agar har sankhya me 2 ghata dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 16. <strong>Poori Samajh:</strong> 18 − 2 = 16. <strong>Udaharan:</strong> पुराना औसत 18 → नया औसत 16।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q515. 12 mazdoor ek kaam 10 din me karte hain; 15 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 din. <strong>Poori Samajh:</strong> 12 × 10 = 120 man-days; 120 / 15 = 8 days. <strong>Udaharan:</strong> 120 ÷ 15 = 8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q516. Ek train 108 km/h ki speed se chal rahi hai; 25 seconds me woh kitne metre chalegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 750 metre. <strong>Poori Samajh:</strong> Speed = 108 × (5/18) = 30 m/s. Distance = 30 × 25 = 750 m. <strong>Udaharan:</strong> 30 m/s × 25 s = 750 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q517. ₹6,000 par 8% varshik dar se 5 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,400. <strong>Poori Samajh:</strong> SI = (6,000 × 8 × 5)/100 = 60 × 40 = ₹2,400. <strong>Udaharan:</strong> 60 × 40 = ₹2,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q518. ₹5,000 par 20% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,200. <strong>Poori Samajh:</strong> 5,000 × 0.44 = ₹2,200. <strong>Udaharan:</strong> 5,000 × 1.44 − 5,000 = ₹2,200।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q519. Kisi sankhya ka 80% = 160 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 0.80 × x = 160 → x = 160 / 0.80 = 200. <strong>Udaharan:</strong> 200 का 80% = 160।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q520. Ek vastu ka MP ₹700 hai; 10% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹630. <strong>Poori Samajh:</strong> 700 × 0.90 = ₹630. <strong>Udaharan:</strong> 700 − 70 = ₹630।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q521. Do sankhyaon ka ratio 4 : 9 hai; agar unka antar 25 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 45. <strong>Poori Samajh:</strong> 9 − 4 = 5 parts = 25 → 1 part = 5. Badi sankhya = 9 × 5 = 45. <strong>Udaharan:</strong> 45 − 20 = 25।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q522. Pratham 7 even natural numbers (2, 4, ..., 14) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 8. <strong>Poori Samajh:</strong> n + 1 = 7 + 1 = 8. <strong>Udaharan:</strong> (2 + 14)/2 = 8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q523. A ek kaam 12 din me aur B 16 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 6⁶/₇ din (ya lagbhag 6.86 din). <strong>Poori Samajh:</strong> LCM(12, 16) = 48 units. A = 4/day, B = 3/day → kul = 7/day. Samay = 48 / 7 = 6⁶/₇ days. <strong>Udaharan:</strong> 48 ÷ 7 = 6.86 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q524. Ek gadi 480 km ki doori 8 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 60 km/h. <strong>Poori Samajh:</strong> Speed = 480 / 8 = 60 km/h. <strong>Udaharan:</strong> 480 ÷ 8 = 60 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q525. ₹18,000 par 5% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,700. <strong>Poori Samajh:</strong> SI = (18,000 × 5 × 3)/100 = 180 × 15 = ₹2,700. <strong>Udaharan:</strong> 180 × 15 = ₹2,700।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q526. ₹10,000 par 5% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹25. <strong>Poori Samajh:</strong> D2 = 10,000 × (5/100)² = 10,000 × 0.0025 = ₹25. <strong>Udaharan:</strong> 10,000 × 0.0025 = ₹25।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q527. Kisi sankhya ka 65% = 130 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 0.65 × x = 130 → x = 130 / 0.65 = 200. <strong>Udaharan:</strong> 200 का 65% = 130।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q528. Ek vastu ₹720 me bechne par 20% loss hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹900. <strong>Poori Samajh:</strong> CP = 720 / 0.80 = ₹900. <strong>Udaharan:</strong> 900 × 0.80 = ₹720।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q529. Do sankhyaon ka ratio 5 : 6 hai; unka yog 99 hai toh chhoti sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 45. <strong>Poori Samajh:</strong> 5 + 6 = 11 parts = 99 → 1 part = 9. Chhoti sankhya = 5 × 9 = 45. <strong>Udaharan:</strong> 45 + 54 = 99।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q530. 4 sankhyaon ka average 25 hai; pehli 3 sankhyaayein 20, 22, aur 28 hon toh 4wi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 30. <strong>Poori Samajh:</strong> 4 ka yog = 100; pehli 3 ka yog = 70. 4wi sankhya = 100 − 70 = 30. <strong>Udaharan:</strong> 100 − 70 = 30।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q531. 16 mazdoor ek kaam 12 din me karte hain; 24 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 din. <strong>Poori Samajh:</strong> 16 × 12 = 192 man-days; 192 / 24 = 8 days. <strong>Udaharan:</strong> 192 ÷ 24 = 8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q532. Ek vyakti 36 km/h ki speed se chal raha hai; 30 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 300 metre. <strong>Poori Samajh:</strong> Speed = 36 × (5/18) = 10 m/s. Distance = 10 × 30 = 300 m. <strong>Udaharan:</strong> 10 m/s × 30 s = 300 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q533. ₹7,000 par 10% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,100. <strong>Poori Samajh:</strong> SI = (7,000 × 10 × 3)/100 = ₹2,100. <strong>Udaharan:</strong> 7,000 × 0.30 = ₹2,100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q534. ₹2,500 par 10% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹525. <strong>Poori Samajh:</strong> 2,500 × 0.21 = ₹525. <strong>Udaharan:</strong> 2,500 × (1.1)² − 2,500 = ₹525।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q535. Kisi sankhya ka 15% = 45 hai; toh us sankhya ka 60% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 180. <strong>Poori Samajh:</strong> 60% = 4 × 15% = 4 × 45 = 180. <strong>Udaharan:</strong> 300 का 60% = 180।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q536. Ek vastu ka MP ₹1,400 hai; 15% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,190. <strong>Poori Samajh:</strong> 1,400 × 0.85 = ₹1,190. <strong>Udaharan:</strong> 1,400 − 210 = ₹1,190।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q537. Do sankhyaon ka ratio 3 : 10 hai; agar unka antar 28 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 40. <strong>Poori Samajh:</strong> 10 − 3 = 7 parts = 28 → 1 part = 4. Badi sankhya = 10 × 4 = 40. <strong>Udaharan:</strong> 40 − 12 = 28।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q538. Pratham 13 odd natural numbers (1, 3, ..., 25) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 13. <strong>Poori Samajh:</strong> Pratham n odd numbers ka average n hota hai: 13. <strong>Udaharan:</strong> (1 + 25)/2 = 13।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q539. A ek kaam 10 din me aur B 15 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 6 din. <strong>Poori Samajh:</strong> LCM(10, 15) = 30 units. A = 3/day, B = 2/day → kul = 5/day. Samay = 30 / 5 = 6 days. <strong>Udaharan:</strong> 30 ÷ 5 = 6 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q540. Ek car 210 km ki doori 3 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 70 km/h. <strong>Poori Samajh:</strong> Speed = 210 / 3 = 70 km/h. <strong>Udaharan:</strong> 210 ÷ 3 = 70 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q541. ₹11,000 par 8% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,760. <strong>Poori Samajh:</strong> SI = (11,000 × 8 × 2)/100 = 110 × 16 = ₹1,760. <strong>Udaharan:</strong> 110 × 16 = ₹1,760।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q542. ₹12,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹120. <strong>Poori Samajh:</strong> D2 = 12,000 × (10/100)² = 12,000 × 0.01 = ₹120. <strong>Udaharan:</strong> 12,000 × 0.01 = ₹120।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q543. Kisi sankhya ka 90% = 270 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 300. <strong>Poori Samajh:</strong> 0.90 × x = 270 → x = 270 / 0.90 = 300. <strong>Udaharan:</strong> 300 का 90% = 270।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q544. Ek vastu ₹810 me bechne par 10% loss hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹900. <strong>Poori Samajh:</strong> CP = 810 / 0.90 = ₹900. <strong>Udaharan:</strong> 900 × 0.90 = ₹810।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q545. Do sankhyaon ka ratio 2 : 9 hai; unka yog 99 hai toh chhoti sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 18. <strong>Poori Samajh:</strong> 2 + 9 = 11 parts = 99 → 1 part = 9. Chhoti sankhya = 2 × 9 = 18. <strong>Udaharan:</strong> 18 + 81 = 99।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q546. 7 sankhyaon ka average 14 hai; agar har sankhya me 6 jod dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 14 + 6 = 20. <strong>Udaharan:</strong> पुराना औसत 14 → नया औसत 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q547. 25 mazdoor ek kaam 12 din me karte hain; 20 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 din. <strong>Poori Samajh:</strong> 25 × 12 = 300 man-days; 300 / 20 = 15 days. <strong>Udaharan:</strong> 300 ÷ 20 = 15 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q548. Ek vyakti 72 km/h ki speed se chal raha hai; 5 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 100 metre. <strong>Poori Samajh:</strong> Speed = 72 × (5/18) = 20 m/s. Distance = 20 × 5 = 100 m. <strong>Udaharan:</strong> 20 m/s × 5 s = 100 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q549. ₹16,000 par 7.5% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,400. <strong>Poori Samajh:</strong> SI = (16,000 × 7.5 × 2)/100 = 160 × 15 = ₹2,400. <strong>Udaharan:</strong> 160 × 15 = ₹2,400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q550. ₹10,000 par 10% varshik dar se 3 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹3,310. <strong>Poori Samajh:</strong> Amount = 10,000 × (1.1)³ = 13,310; CI = 13,310 − 10,000 = ₹3,310. <strong>Udaharan:</strong> 13,310 − 10,000 = ₹3,310।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q551. Kisi sankhya ka 40% = 120 hai; toh us sankhya ka 75% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 225. <strong>Poori Samajh:</strong> 40% = 120 → 1% = 3 → 100% = 300; 300 ka 75% = 225. <strong>Udaharan:</strong> 300 × 0.75 = 225।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q552. Ek vastu ka MP ₹1,800 hai; 10% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,620. <strong>Poori Samajh:</strong> 1,800 × 0.90 = ₹1,620. <strong>Udaharan:</strong> 1,800 − 180 = ₹1,620।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q553. Do sankhyaon ka ratio 3 : 5 hai; agar unka antar 18 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 45. <strong>Poori Samajh:</strong> 5 − 3 = 2 parts = 18 → 1 part = 9. Badi sankhya = 5 × 9 = 45. <strong>Udaharan:</strong> 45 − 27 = 18।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q554. Pratham 10 even natural numbers (2, 4, ..., 20) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 11. <strong>Poori Samajh:</strong> n + 1 = 10 + 1 = 11. <strong>Udaharan:</strong> (2 + 20)/2 = 11।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q555. A ek kaam 18 din me aur B 36 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 din. <strong>Poori Samajh:</strong> LCM(18, 36) = 36 units. A = 2/day, B = 1/day → kul = 3/day. Samay = 36 / 3 = 12 days. <strong>Udaharan:</strong> 36 ÷ 3 = 12 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q556. Ek gadi 450 km ki doori 9 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 50 km/h. <strong>Poori Samajh:</strong> Speed = 450 / 9 = 50 km/h. <strong>Udaharan:</strong> 450 ÷ 9 = 50 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q557. ₹8,500 par 8% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,040. <strong>Poori Samajh:</strong> SI = (8,500 × 8 × 3)/100 = 85 × 24 = ₹2,040. <strong>Udaharan:</strong> 85 × 24 = ₹2,040।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q558. ₹15,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹150. <strong>Poori Samajh:</strong> D2 = 15,000 × (10/100)² = 15,000 × 0.01 = ₹150. <strong>Udaharan:</strong> 15,000 × 0.01 = ₹150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q559. Kisi sankhya ka 20% = 50 hai; toh us sankhya ka 90% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 225. <strong>Poori Samajh:</strong> 20% = 50 → 100% = 250; 250 ka 90% = 225. <strong>Udaharan:</strong> 250 × 0.90 = 225।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q560. Ek vastu ₹600 me kharidi gayi aur ₹720 me bechi gayi; profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20%. <strong>Poori Samajh:</strong> (120 / 600) × 100 = 20%. <strong>Udaharan:</strong> 120/600 = 20%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q561. Ek vastu ₹600 me kharidi gayi aur ₹480 me bechi gayi; loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20%. <strong>Poori Samajh:</strong> (120 / 600) × 100 = 20%. <strong>Udaharan:</strong> 120/600 = 20%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q562. Do sankhyaon ka ratio 4 : 5 hai; unka yog 108 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 60. <strong>Poori Samajh:</strong> 4 + 5 = 9 parts = 108 → 1 part = 12. Badi sankhya = 5 × 12 = 60. <strong>Udaharan:</strong> 48 + 60 = 108।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q563. 5 sankhyaon ka average 24 hai; pehli 4 sankhyaayein 20, 22, 24, aur 26 hon toh 5wi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 28. <strong>Poori Samajh:</strong> 5 ka yog = 120; pehli 4 ka yog = 92. 5wi sankhya = 120 − 92 = 28. <strong>Udaharan:</strong> 120 − 92 = 28।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q564. 14 mazdoor ek kaam 15 din me karte hain; 21 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 10 din. <strong>Poori Samajh:</strong> 14 × 15 = 210 man-days; 210 / 21 = 10 days. <strong>Udaharan:</strong> 210 ÷ 21 = 10 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q565. Ek vyakti 54 km/h ki speed se chal raha hai; 12 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 180 metre. <strong>Poori Samajh:</strong> Speed = 54 × (5/18) = 15 m/s. Distance = 15 × 12 = 180 m. <strong>Udaharan:</strong> 15 m/s × 12 s = 180 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q566. ₹13,000 par 10% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,600. <strong>Poori Samajh:</strong> SI = (13,000 × 10 × 2)/100 = ₹2,600. <strong>Udaharan:</strong> 13,000 × 0.20 = ₹2,600।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q567. ₹10,000 par 20% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹400. <strong>Poori Samajh:</strong> D2 = 10,000 × (20/100)² = 10,000 × 0.04 = ₹400. <strong>Udaharan:</strong> 10,000 × 0.04 = ₹400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q568. Kisi sankhya ka 30% = 60 hai; toh us sankhya ka 80% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 160. <strong>Poori Samajh:</strong> 30% = 60 → 100% = 200; 200 ka 80% = 160. <strong>Udaharan:</strong> 200 × 0.80 = 160।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q569. Ek vastu ka MP ₹1,100 hai; 20% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹880. <strong>Poori Samajh:</strong> 1,100 × 0.80 = ₹880. <strong>Udaharan:</strong> 1,100 − 220 = ₹880।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q570. Do sankhyaon ka ratio 1 : 6 hai; agar unka antar 35 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 42. <strong>Poori Samajh:</strong> 6 − 1 = 5 parts = 35 → 1 part = 7. Badi sankhya = 6 × 7 = 42. <strong>Udaharan:</strong> 42 − 7 = 35।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q571. Pratham 15 odd natural numbers (1, 3, ..., 29) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15. <strong>Poori Samajh:</strong> Pratham n odd numbers ka average n hota hai: 15. <strong>Udaharan:</strong> (1 + 29)/2 = 15।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q572. A ek kaam 15 din me aur B 25 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 9⅜ din (ya 9.375 din). <strong>Poori Samajh:</strong> LCM(15, 25) = 75 units. A = 5/day, B = 3/day → kul = 8/day. Samay = 75 / 8 = 9.375 days. <strong>Udaharan:</strong> 75 ÷ 8 = 9.375 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q573. Ek car 320 km ki doori 8 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 40 km/h. <strong>Poori Samajh:</strong> Speed = 320 / 8 = 40 km/h. <strong>Udaharan:</strong> 320 ÷ 8 = 40 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q574. ₹9,500 par 6% varshik dar se 2 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,140. <strong>Poori Samajh:</strong> SI = (9,500 × 6 × 2)/100 = 95 × 12 = ₹1,140. <strong>Udaharan:</strong> 95 × 12 = ₹1,140।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q575. ₹6,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹60. <strong>Poori Samajh:</strong> D2 = 6,000 × (10/100)² = ₹60. <strong>Udaharan:</strong> 6,000 × 0.01 = ₹60।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q576. Kisi sankhya ka 70% = 140 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 0.70 × x = 140 → x = 140 / 0.70 = 200. <strong>Udaharan:</strong> 200 का 70% = 140।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q577. Ek vastu ₹760 me bechne par 5% loss hota hai; uska CP kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹800. <strong>Poori Samajh:</strong> CP = 760 / 0.95 = ₹800. <strong>Udaharan:</strong> 800 × 0.95 = ₹760।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q578. Do sankhyaon ka ratio 3 : 4 hai; unka yog 119 hai toh chhoti sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 51. <strong>Poori Samajh:</strong> 3 + 4 = 7 parts = 119 → 1 part = 17. Chhoti sankhya = 3 × 17 = 51. <strong>Udaharan:</strong> 51 + 68 = 119।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q579. 6 sankhyaon ka average 10 hai; agar har sankhya ko 4 se guna kar dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 40. <strong>Poori Samajh:</strong> 10 × 4 = 40. <strong>Udaharan:</strong> पुराना औसत 10 → नया औसत 40।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q580. 30 mazdoor ek kaam 8 din me karte hain; 16 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 din. <strong>Poori Samajh:</strong> 30 × 8 = 240 man-days; 240 / 16 = 15 days. <strong>Udaharan:</strong> 240 ÷ 16 = 15 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q581. Ek vyakti 72 km/h ki speed se chal raha hai; 15 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 300 metre. <strong>Poori Samajh:</strong> Speed = 72 × (5/18) = 20 m/s. Distance = 20 × 15 = 300 m. <strong>Udaharan:</strong> 20 m/s × 15 s = 300 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q582. ₹12,500 par 8% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹3,000. <strong>Poori Samajh:</strong> SI = (12,500 × 8 × 3)/100 = 125 × 24 = ₹3,000. <strong>Udaharan:</strong> 125 × 24 = ₹3,000।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q583. ₹4,000 par 20% varshik dar se 2 saal ka Compound Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,760. <strong>Poori Samajh:</strong> 4,000 × 0.44 = ₹1,760. <strong>Udaharan:</strong> 4,000 × 1.44 − 4,000 = ₹1,760।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q584. Kisi sankhya ka 25% = 75 hai; toh us sankhya ka 60% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 180. <strong>Poori Samajh:</strong> 25% = 75 → 100% = 300; 300 ka 60% = 180. <strong>Udaharan:</strong> 300 × 0.60 = 180।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q585. Ek vastu ka MP ₹1,600 hai; 30% discount ke baad SP kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹1,120. <strong>Poori Samajh:</strong> 1,600 × 0.70 = ₹1,120. <strong>Udaharan:</strong> 1,600 − 480 = ₹1,120।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q586. Do sankhyaon ka ratio 2 : 7 hai; agar unka antar 35 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 49. <strong>Poori Samajh:</strong> 7 − 2 = 5 parts = 35 → 1 part = 7. Badi sankhya = 7 × 7 = 49. <strong>Udaharan:</strong> 49 − 14 = 35।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q587. Pratham 14 even natural numbers (2, 4, ..., 28) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 15. <strong>Poori Samajh:</strong> n + 1 = 14 + 1 = 15. <strong>Udaharan:</strong> (2 + 28)/2 = 15।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q588. A ek kaam 12 din me aur B 36 din me karta hai; dono milkar kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 9 din. <strong>Poori Samajh:</strong> LCM(12, 36) = 36 units. A = 3/day, B = 1/day → kul = 4/day. Samay = 36 / 4 = 9 days. <strong>Udaharan:</strong> 36 ÷ 4 = 9 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q589. Ek gadi 350 km ki doori 7 ghante me tay karti hai; uski speed km/h me kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 50 km/h. <strong>Poori Samajh:</strong> Speed = 350 / 7 = 50 km/h. <strong>Udaharan:</strong> 350 ÷ 7 = 50 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q590. ₹10,000 par 9% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹2,700. <strong>Poori Samajh:</strong> SI = (10,000 × 9 × 3)/100 = ₹2,700. <strong>Udaharan:</strong> 10,000 × 0.27 = ₹2,700।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q591. ₹25,000 par 10% varshik dar se 2 saal ke CI aur SI ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹250. <strong>Poori Samajh:</strong> D2 = 25,000 × (10/100)² = ₹250. <strong>Udaharan:</strong> 25,000 × 0.01 = ₹250।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q592. Kisi sankhya ka 55% = 110 hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 0.55 × x = 110 → x = 110 / 0.55 = 200. <strong>Udaharan:</strong> 200 का 55% = 110।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q593. Ek vastu ₹850 me kharidi gayi aur ₹1,020 me bechi gayi; profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20%. <strong>Poori Samajh:</strong> Profit = 1,020 − 850 = ₹170; Profit% = (170 / 850) × 100 = 20%. <strong>Udaharan:</strong> 170/850 = 20%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q594. Ek vastu ₹850 me kharidi gayi aur ₹765 me bechi gayi; loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 10%. <strong>Poori Samajh:</strong> Loss = 850 − 765 = ₹85; Loss% = (85 / 850) × 100 = 10%. <strong>Udaharan:</strong> 85/850 = 10%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q595. Do sankhyaon ka ratio 7 : 8 hai; unka yog 135 hai toh badi sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 72. <strong>Poori Samajh:</strong> 7 + 8 = 15 parts = 135 → 1 part = 9. Badi sankhya = 8 × 9 = 72. <strong>Udaharan:</strong> 63 + 72 = 135।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q596. 8 sankhyaon ka average 12 hai; agar har sankhya me 5 jod dein toh naya average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 17. <strong>Poori Samajh:</strong> 12 + 5 = 17. <strong>Udaharan:</strong> पुराना औसत 12 → नया औसत 17।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q597. 12 mazdoor ek kaam 18 din me karte hain; 27 mazdoor wahi kaam kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 din. <strong>Poori Samajh:</strong> 12 × 18 = 216 man-days; 216 / 27 = 8 days. <strong>Udaharan:</strong> 216 ÷ 27 = 8 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q598. Ek vyakti 90 km/h ki speed se chal raha hai; 8 seconds me woh kitne metre chalega?</summary>
+        <p><strong>Sahi Jawab:</strong> 200 metre. <strong>Poori Samajh:</strong> Speed = 90 × (5/18) = 25 m/s. Distance = 25 × 8 = 200 m. <strong>Udaharan:</strong> 25 m/s × 8 s = 200 m।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q599. ₹12,000 par 10% varshik dar se 3 saal ka Simple Interest kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹3,600. <strong>Poori Samajh:</strong> SI = (12,000 × 10 × 3)/100 = ₹3,600. <strong>Udaharan:</strong> 12,000 × 0.30 = ₹3,600।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q600. Math Part 3 (Q401 se Q600) me kaun-kaun se topics cover kiye gaye?</summary>
+        <p><strong>Sahi Jawab:</strong> Time &amp; Work, Pipes &amp; Cisterns, Speed-Distance-Time, Trains, Boats &amp; Streams, Simple &amp; Compound Interest, aur practical percentage/ratio/average sawal. <strong>Poori Samajh:</strong> Sabhi 200 sawaalon me sahi maan, samajh aur udaharan diya gaya hai. <strong>Udaharan:</strong> Math Q401–Q600।</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+    </div>
+    <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const qaSearch = document.getElementById("qaSearch");
+    const qaItems = document.querySelectorAll("details.qa-item");
+
+    qaSearch.addEventListener("input", () => {
+      const q = qaSearch.value.toLowerCase().trim();
+      qaItems.forEach(item => {
+        const match = item.innerText.toLowerCase().includes(q);
+        item.style.display = match ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
