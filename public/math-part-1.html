@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Q&amp;A Part 1 (Q1&ndash;Q200) | Universal AI Learning</title>
+  <meta name="description" content="Math Part 1 (Q1 se Q200): Number System, BODMAS, LCM-HCF, Fractions aur Decimals ke 200 sawal-jawab, samajh aur udaharan ke saath." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-light: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--primary); }
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+    .top-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .qa-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+    }
+    details.qa-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 6px;
+      margin-bottom: 2px;
+    }
+    details.qa-item:last-child { border-bottom: none; }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      line-height: 1.65;
+      padding: 4px 0;
+    }
+    details.qa-item p {
+      margin-top: 10px;
+      padding-left: 8px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.75;
+    }
+    footer {
+      max-width: 960px;
+      margin: 28px auto 34px;
+      padding: 0 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="/">Universal AI Learning</a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/math-part-1.html">Math 1</a>
+        <a href="/math-part-2.html">Math 2</a>
+        <a href="/math-part-3.html">Math 3</a>
+        <a href="/math-part-4.html">Math 4</a>
+        <a href="/math-part-5.html">Math 5</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="top-card">
+      <span class="badge">Math Part 1 &bull; Number System, BODMAS, LCM-HCF &amp; Fractions (Q1&ndash;Q200)</span>
+      <h1>Math Q&amp;A Part 1: Sankhya Paddhati aur Ganit Ke Mool Niyam (1&ndash;200)</h1>
+      <p class="subtitle">Har sawal par tap karke Sahi Jawab, Poori Samajh aur Udaharan dekhein, ya search box me koi topic khojein.</p>
+      <input type="text" id="qaSearch" class="search-input" placeholder="Math Part 1 (Q1&ndash;Q200) me LCM, HCF, BODMAS, fraction ya number search karein..." />
+    </section>
+
+    <section class="qa-box" id="qaContainer">
+      <details class="qa-item">
+        <summary>Q1. Natural Numbers (प्राकृतिक संख्याएँ) kin sankhyaon ko kaha jaata hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Ginati (counting) me aane wali sankhyaon 1, 2, 3, 4, ... ko natural numbers kehte hain. <strong>Poori Samajh:</strong> Ye 1 se shuru hoti hain aur anant (infinity) tak jaati hain; inme zero (0) aur negative sankhyaayein shaamil nahi hotin. <strong>Udaharan:</strong> 1, 5, 24, 100.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q2. Whole Numbers (पूर्ण संख्याएँ) natural numbers se kis roop me alag hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Whole numbers me 0 bhi shaamil hota hai (0, 1, 2, 3, ...), jabki natural numbers 1 se shuru hote hain. <strong>Poori Samajh:</strong> Har natural number ek whole number hota hai, par 0 whole number hai, natural number nahi. <strong>Udaharan:</strong> 0, 1, 2, 15.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q3. Integers (पूर्णांक) me kaun-kaun si sankhyaayein aati hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Sabhi dhanatmak (positive) sankhyaayein, shunya (0), aur rinatmak (negative) poorn sankhyaayein integers kehlati hain. <strong>Poori Samajh:</strong> Inme fraction ya decimal nahi hota; temperature ya bank balance ke ghatav-badhav ko dikhane me integers kaam aate hain. <strong>Udaharan:</strong> ..., -3, -2, -1, 0, 1, 2, 3, ...</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q4. Prime Number (अभाज्य संख्या) kise kehte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 se badi aisi sankhya jiske sirf do hi gunankhand (factors) hon: 1 aur woh sankhya swayam. <strong>Poori Samajh:</strong> Agar kisi sankhya ka teesra factor bhi mil jaaye toh woh prime nahi rehti; 2 sabse chhoti aur ekmatra sam (even) prime sankhya hai. <strong>Udaharan:</strong> 2, 3, 5, 7, 11, 13.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q5. Kya 1 ek prime number hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Nahi, 1 na toh prime number hai aur na hi composite number. <strong>Poori Samajh:</strong> Prime number ke liye kam se kam do alag-alag factors (1 aur khud) chahiye, jabki 1 ka sirf ek hi factor (1) hai. <strong>Udaharan:</strong> 1 prime nahi hai; sabse chhoti prime sankhya 2 hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q6. Composite Number (भाज्य संख्या) kise kehte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 se badi aisi sankhya jiske kam se kam teen (3 ya usse zyada) factors hon. <strong>Poori Samajh:</strong> Composite sankhyaon ko chhoti prime sankhyaon ke gunanfal (prime factorization) me likha ja sakta hai. <strong>Udaharan:</strong> 4 (factors: 1, 2, 4), 6 (1, 2, 3, 6), 9 (1, 3, 9).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q7. Co-prime Numbers (सह-अभाज्य संख्याएँ) ka kya arth hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Do sankhyaon ka aisa joda jinka HCF (महत्तम समापवर्तक) 1 ho—yani unme 1 ke alawa koi ubhaynishth (common) factor na ho. <strong>Poori Samajh:</strong> Co-prime hone ke liye dono sankhyaon ka khud prime hona zaroori nahi hai. <strong>Udaharan:</strong> (8, 9) aur (4, 15) co-prime hain kyunki dono ka HCF 1 hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q8. Rational Number (परिमेय संख्या) kise kehte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Aisi sankhya jise p/q ke roop me likha ja sake, jahan p aur q integers hain aur q ≠ 0. <strong>Poori Samajh:</strong> Har integer aur terminating ya repeating decimal ek rational number hota hai. <strong>Udaharan:</strong> 3/4, -5, 0, 0.25.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q9. Irrational Number (अपरिमेय संख्या) ki pehchan kya hoti hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Jise p/q (jahan p, q integers aur q ≠ 0) ke roop me nahi likha ja sakta; iska decimal roop non-terminating aur non-repeating hota hai. <strong>Poori Samajh:</strong> Non-perfect square root aur pi (π) iske jaane-maane udaharan hain. <strong>Udaharan:</strong> √2, √3, π.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q10. Place Value (स्थानीय मान) aur Face Value (अंकित मान) me kya antar hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Face value kisi ank ka apna mool maan hota hai (sthan badalne par bhi nahi badalta), jabki Place value us ank ki jagah (ikayi, dahai, saikda aadi) ke hisaab se badalti hai. <strong>Poori Samajh:</strong> Place value = Face value × us sthan ka maan. <strong>Udaharan:</strong> 5,432 me 4 ki face value 4 hai, par place value 4 × 100 = 400 hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q11. 2 se vibhajyata (divisibility) ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ka aakhiri ank (unit digit) 0, 2, 4, 6, ya 8 ho toh woh sankhya 2 se poori tarah vibhajit hoti hai. <strong>Poori Samajh:</strong> Aise sankhyaon ko sam (even) sankhyaayein kehte hain. <strong>Udaharan:</strong> 348 ka aakhiri ank 8 hai, isliye 348 do se poora bhag ho jaata hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q12. 3 se vibhajyata ka niyam kya kehta hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ke sabhi ankon ka yog (sum of digits) 3 se poora bhag ho jaaye, toh poori sankhya bhi 3 se vibhajit hogi. <strong>Poori Samajh:</strong> Badi sankhya ko seedha bhag karne ke bajay ankon ka jod check karna tez padta hai. <strong>Udaharan:</strong> 576 ke ankon ka yog 5 + 7 + 6 = 18 hai, jo 3 se bhag hota hai; isliye 576 bhi 3 se bhag hoga.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q13. 4 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ke aakhiri do ankon (dahai aur ikayi) se bani sankhya 4 se poori tarah vibhajit ho (ya aakhiri do ank 00 hon), toh poori sankhya 4 se bhag hoti hai. <strong>Poori Samajh:</strong> Chahe sankhya kitni bhi badi ho, sirf aakhiri do ank dekhne se kaam chal jaata hai. <strong>Udaharan:</strong> 9,124 me aakhiri do ank 24 hain jo 4 se bhag hote hain; isliye 9,124 bhi 4 se bhag hoga.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q14. 5 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ka aakhiri ank 0 ya 5 ho toh woh sankhya 5 se poori tarah vibhajit hoti hai. <strong>Poori Samajh:</strong> Unit digit 0 hone par sankhya 5 aur 10 dono se bhag hoti hai. <strong>Udaharan:</strong> 85 aur 1,240 dono 5 se poora bhag hote hain.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q15. 6 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Jo sankhya 2 aur 3 dono se alag-alag poori tarah vibhajit hoti hai, woh 6 se bhi vibhajit hoti hai. <strong>Poori Samajh:</strong> Pehle aakhiri ank se 2 ka niyam dekhein, phir ankon ke yog se 3 ka niyam. <strong>Udaharan:</strong> 234 even (2 se bhag) hai aur ankon ka yog 2+3+4 = 9 (3 se bhag) hai, isliye 234 chhah se bhag hoga.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q16. 8 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ke aakhiri teen ankon (saikda, dahai, ikayi) se bani sankhya 8 se poori tarah vibhajit ho (ya aakhiri teen ank 000 hon), toh poori sankhya 8 se bhag hoti hai. <strong>Poori Samajh:</strong> 1,000 khud 8 se poora bhag hota hai, isliye aakhiri 3 ankon ka bhag check kiya jaata hai. <strong>Udaharan:</strong> 14,416 me 416 ÷ 8 = 52 (shesh 0), isliye 14,416 bhi 8 se bhag hoga.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q17. 9 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Agar kisi sankhya ke sabhi ankon ka yog 9 se poora vibhajit ho, toh poori sankhya bhi 9 se bhag hoti hai. <strong>Poori Samajh:</strong> Yeh 3 ke niyam jaisa hi hai, bas yog 9 se bhag hona chahiye. <strong>Udaharan:</strong> 7,299 ke ankon ka yog 7+2+9+9 = 27 hai, jo 9 se bhag hota hai; isliye 7,299 bhi 9 se bhag hoga.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q18. 11 se vibhajyata ka niyam kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Visham sthanon (odd places) ke ankon ke yog aur sam sthanon (even places) ke ankon ke yog ka antar 0 ho ya 11 se vibhajit ho, toh sankhya 11 se bhag hoti hai. <strong>Poori Samajh:</strong> Daayein ya baayein se sthan gin kar alternated sum ka antar nikalna aasan rehta hai. <strong>Udaharan:</strong> 1,331 me (1+3) − (3+1) = 4 − 4 = 0, isliye 1,331 gyarah se bhag hota hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q19. BODMAS niyam me aksharon ka sahi kram aur arth kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> B = Brackets, O = Orders (powers/roots), D = Division, M = Multiplication, A = Addition, S = Subtraction. <strong>Poori Samajh:</strong> Ek hi expression me alag-alag sankriyayein (operations) hon toh is kram se hal karne par sahi jawab aata hai; D aur M ko baayein se daayein kram me hal karte hain. <strong>Udaharan:</strong> 8 + 12 ÷ 3 × 2 me pehle 12 ÷ 3 = 4, phir 4 × 2 = 8, phir 8 + 8 = 16.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q20. Agar 20 − 6 ÷ 2 + 3 × 4 hal karna ho toh BODMAS se uttar kya aayega?</summary>
+        <p><strong>Sahi Jawab:</strong> 29. <strong>Poori Samajh:</strong> Pehle bhag (6 ÷ 2 = 3), phir guna (3 × 4 = 12). Ab expression banega 20 − 3 + 12; baayein se daayein 20 − 3 = 17 aur 17 + 12 = 29. <strong>Udaharan:</strong> 20 − 3 + 12 = 29.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q21. LCM (लघुत्तम समापवर्त्य) ka mool arth kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Di gayi sankhyaon ka sabse chhota aisa gunaj (multiple) jo un sabhi sankhyaon se poori tarah vibhajit ho jaaye. <strong>Poori Samajh:</strong> Fractions ko jodne/ghatane me common denominator nikalne me LCM bahut kaam aata hai. <strong>Udaharan:</strong> 4 aur 6 ke multiples me 12 sabse chhota saanjha multiple hai, isliye LCM(4, 6) = 12.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q22. HCF / GCD (महत्तम समापवर्तक) kise kehte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Di gayi sankhyaon ka sabse bada aisa gunankhand (divisor) jo un sabhi sankhyaon ko poori tarah bhag kar sake. <strong>Poori Samajh:</strong> Kisi cheez ko barabar bade hisson me baantne ya fraction ko simplest form me laane me HCF kaam aata hai. <strong>Udaharan:</strong> 18 aur 24 ke common factors 1, 2, 3, 6 hain; sabse bada 6 hai, isliye HCF(18, 24) = 6.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q23. Kisi do sankhyaon a aur b ke LCM aur HCF me kya sambandha hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> LCM(a, b) × HCF(a, b) = a × b. <strong>Poori Samajh:</strong> Yadi do sankhyaon ka gunanfal aur unme se ek maan diya ho, toh is sutra se doosra maan aasani se nikal jaata hai. <strong>Udaharan:</strong> 6 aur 8 ka LCM = 24 aur HCF = 2; 24 × 2 = 48 aur 6 × 8 = 48.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q24. Proper Fraction (उचित भिन्न) aur Improper Fraction (अनुचित भिन्न) me kya antar hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Proper fraction me ansh (numerator) har (denominator) se chhota hota hai (maan 1 se kam), jabki improper fraction me ansh har ke barabar ya usse bada hota hai (maan 1 ya usse adhik). <strong>Poori Samajh:</strong> Improper fraction ko mixed number ke roop me bhi likha ja sakta hai. <strong>Udaharan:</strong> 3/5 proper hai; 7/4 improper hai (1¾ ke barabar).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q25. 9/4 ko mixed fraction (मिश्रित भिन्न) me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 2¼ (2 whole 1/4). <strong>Poori Samajh:</strong> 9 ko 4 se bhag dene par bhagfal (quotient) 2 aata hai aur sheshfal (remainder) 1 bachta hai; ise quotient + remainder/divisor ke roop me likhte hain. <strong>Udaharan:</strong> 9 ÷ 4 = 2 shesh 1 → 2¼.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q26. Decimal sankhya 0.75 ko simplest fraction me kaise badla jaata hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 3/4. <strong>Poori Samajh:</strong> 0.75 ko 75/100 likhte hain; ansh aur har dono ko unke HCF (25) se bhag dene par 75÷25 = 3 aur 100÷25 = 4 milta hai. <strong>Udaharan:</strong> 0.75 = 75/100 = 3/4.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q27. Fraction 3/8 ko decimal me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.375. <strong>Poori Samajh:</strong> 3 me 8 se bhag dene par 0.375 aata hai; 1/8 = 0.125 yaad ho toh 3 × 0.125 = 0.375 jaldi nikal aata hai. <strong>Udaharan:</strong> 3 ÷ 8 = 0.375.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q28. Kisi sankhya ka varg (square) nikalne ka kya matlab hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Us sankhya ka khud se ek baar guna karna (n² = n × n). <strong>Poori Samajh:</strong> Kisi sankhya ka varg hamesha zero ya positive (≥ 0) hota hai, chahe sankhya negative hi kyun na ho. <strong>Udaharan:</strong> 12² = 144 aur (−5)² = 25.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q29. Kisi sankhya ka ghan (cube) nikalne ka kya matlab hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Us sankhya ka khud se teen baar guna karna (n³ = n × n × n). <strong>Poori Samajh:</strong> Positive sankhya ka cube positive aur negative sankhya ka cube negative hota hai. <strong>Udaharan:</strong> 4³ = 64 aur (−3)³ = −27.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q30. √144 aur ∛125 ke maan kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> √144 = 12 (principal square root) aur ∛125 = 5. <strong>Poori Samajh:</strong> 12 × 12 = 144 hota hai aur 5 × 5 × 5 = 125 hota hai. <strong>Udaharan:</strong> √144 = 12; ∛125 = 5.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q31. Kisi sankhya ki ghat (power) 0 hone par aam taur par maan kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 (jab base a ≠ 0 ho). <strong>Poori Samajh:</strong> Exponent rule a^(m−n) = a^m / a^n se m = n rakhne par a^0 = 1 samjha jaata hai. <strong>Udaharan:</strong> 7⁰ = 1, 100⁰ = 1.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q32. Negative exponent (jaise a^(−n)) ka kya arth hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Uske reciprocal ki positive power, yaani a^(−n) = 1 / a^n (jahan a ≠ 0). <strong>Poori Samajh:</strong> Negative power ka matlab sankhya ka negative hona nahi, balki reciprocal hona hai. <strong>Udaharan:</strong> 2^(−3) = 1 / 2³ = 1/8 = 0.125.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q33. Scientific Notation me 4,500,000 ko kaise likha jaata hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 4.5 × 10⁶. <strong>Poori Samajh:</strong> Decimal ko pehle non-zero ank (4) ke baad laate hain; decimal 6 sthan baayein khiska isliye 10 ki power +6 aati hai. <strong>Udaharan:</strong> 4,500,000 = 4.5 × 10⁶.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q34. Pratham n natural numbers (1 + 2 + 3 + ... + n) ka yog nikalne ka sutra kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Yog = n(n + 1) / 2. <strong>Poori Samajh:</strong> Lagatar sankhyaon ka jod nikalne me yeh sutra samay bachata hai. <strong>Udaharan:</strong> 1 se 10 tak ka yog = 10 × 11 / 2 = 55.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q35. Pratham n sam (even) natural numbers (2 + 4 + 6 + ... + 2n) ka yog kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> n(n + 1). <strong>Poori Samajh:</strong> 2 common lene par 2 × [n(n+1)/2] = n(n+1) bachta hai. <strong>Udaharan:</strong> Pratham 5 even sankhyaon (2+4+6+8+10) ka yog = 5 × 6 = 30.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q36. Pratham n visham (odd) natural numbers (1 + 3 + 5 + ... + (2n−1)) ka yog kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> n². <strong>Poori Samajh:</strong> Jitni odd sankhyaayein 1 se shuru karke jodi jaayengi, unki sankhya ka square hi yog hoga. <strong>Udaharan:</strong> Pratham 4 odd sankhyaon (1+3+5+7) ka yog = 4² = 16.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q37. Rounding off me 3.46 ko do decimal sthanon tak ya nearest tenth me kaise likhte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Nearest tenth me 3.5 (kyunki hundredth digit 6 ≥ 5 hai). <strong>Poori Samajh:</strong> Jis sthan par round karna ho, uske turant baad wale ank ko dekhte hain: 5 ya usse bada ho toh pehle wale ank me 1 badhate hain, 5 se kam ho toh waise hi rakhte hain. <strong>Udaharan:</strong> 3.46 → 3.5; 3.43 → 3.4.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q38. Absolute Value (निरपेक्ष मान) |x| ka kya matlab hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Number line par x ki 0 se doori, jo hamesha ≥ 0 hoti hai. <strong>Poori Samajh:</strong> Positive ya zero ka absolute value wahi rehta hai, aur negative ka positive ho jaata hai. <strong>Udaharan:</strong> |−9| = 9 aur |9| = 9.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q39. Kisi sankhya ka additive inverse (योज्य प्रतिलोम) kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Aisi sankhya jise dene par dono ka yog 0 ho jaaye (x ka additive inverse −x hota hai). <strong>Poori Samajh:</strong> Isme sirf sign badalta hai. <strong>Udaharan:</strong> 7 ka additive inverse −7 hai (7 + (−7) = 0).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q40. Kisi non-zero sankhya ka multiplicative inverse (reciprocal) kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Aisi sankhya jisse guna karne par gunanfal 1 aaye (a/b ka reciprocal b/a hota hai). <strong>Poori Samajh:</strong> Bhag (division) ko aasan karne me reciprocal kaam aata hai. <strong>Udaharan:</strong> 3/5 ka reciprocal 5/3 hai (3/5 × 5/3 = 1).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q41. 1 se 50 ke beech kul kitne prime numbers aate hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 prime numbers. <strong>Poori Samajh:</strong> Ye hain: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. <strong>Udaharan:</strong> 1 se 50 me sabse bada prime 47 aur sabse chhota 2 hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q42. Twin Prime Numbers (जुड़वाँ अभाज्य) kin jodon ko kaha jaata hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Aise do prime numbers jinke beech ka antar thik 2 ho. <strong>Poori Samajh:</strong> Dono sankhyaon ka prime hona aur unka difference 2 hona zaroori hai. <strong>Udaharan:</strong> (3, 5), (5, 7), (11, 13), (17, 19).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q43. 18 aur 24 ka LCM aur HCF kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> LCM = 72 aur HCF = 6. <strong>Poori Samajh:</strong> 18 = 2 × 3² aur 24 = 2³ × 3. Common prime factors ki sabse kam power se HCF (2¹ × 3¹ = 6) aur sabhi prime factors ki sabse badi power se LCM (2³ × 3² = 8 × 9 = 72) milta hai. <strong>Udaharan:</strong> LCM(18, 24) = 72; HCF(18, 24) = 6.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q44. Kisi sankhya ko 0 se bhag (division by zero) dene par kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Yeh undefined (अपरिभाषित) hota hai; kisi sankhya ko 0 se bhag nahi diya ja sakta. <strong>Poori Samajh:</strong> Agar a / 0 = x maanein toh 0 × x = a hona chahiye, jo kisi a ≠ 0 ke liye sambhav nahi hai. <strong>Udaharan:</strong> 5 ÷ 0 undefined hai, jabki 0 ÷ 5 = 0 hota hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q45. Kisi sankhya ke gunankhandon (factors) aur gunajon (multiples) me kya antar hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Factor kisi sankhya ko poora bhag karne wali chhoti ya barabar sankhya hoti hai (sankhya seemit/finite hote hain), jabki Multiple us sankhya ka table/guna karke aane wali sankhya hoti hai (anant/infinite hote hain). <strong>Udaharan:</strong> 6 ke factors 1, 2, 3, 6 hain; 6 ke multiples 6, 12, 18, 24, ... hain.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q46. 2/3 aur 4/5 me kaun si bhinna (fraction) badi hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 4/5 badi hai. <strong>Poori Samajh:</strong> Cross-multiply karke tulna karein: 2 × 5 = 10 aur 4 × 3 = 12; kyunki 12 &gt; 10, isliye 4/5 &gt; 2/3. <strong>Udaharan:</strong> 4/5 (= 0.80) &gt; 2/3 (≈ 0.67).</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q47. 3/4 + 5/6 ka yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 19/12 (ya 1⁷/₁₂). <strong>Poori Samajh:</strong> 4 aur 6 ka LCM 12 hai; 3/4 = 9/12 aur 5/6 = 10/12. Dono ko jodne par (9 + 10)/12 = 19/12 aata hai. <strong>Udaharan:</strong> 9/12 + 10/12 = 19/12.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q48. 5/6 − 1/4 ka antar kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 7/12. <strong>Poori Samajh:</strong> 6 aur 4 ka LCM 12 hai; 5/6 = 10/12 aur 1/4 = 3/12. Ghatane par (10 − 3)/12 = 7/12 bachta hai. <strong>Udaharan:</strong> 10/12 − 3/12 = 7/12.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q49. 2/3 × 9/10 ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 3/5. <strong>Poori Samajh:</strong> Ansh aur har me common factors kaatne par: 3 se 9 kaatne par 3 aur 2 se 10 kaatne par 5 bachta hai; 1 × 3 / (1 × 5) = 3/5. <strong>Udaharan:</strong> (2 × 9)/(3 × 10) = 18/30 = 3/5.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q50. 3/4 ÷ 9/8 ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 2/3. <strong>Poori Samajh:</strong> Bhag karne ke liye doosri fraction ke reciprocal se guna karte hain: 3/4 × 8/9 = (3 × 8)/(4 × 9) = 24/36 = 2/3. <strong>Udaharan:</strong> 3/4 × 8/9 = 2/3.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q51. 1.25 + 0.075 ka yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 1.325. <strong>Poori Samajh:</strong> Decimal point ko seedh me rakhkar jodein: 1.250 + 0.075 = 1.325. <strong>Udaharan:</strong> 1.250 + 0.075 = 1.325.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q52. 0.4 × 0.05 ka gunanfal kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.02. <strong>Poori Samajh:</strong> 4 × 5 = 20 hota hai; pehle me 1 decimal place aur doosre me 2 decimal places hain, toh kul 3 decimal places aayenge: 0.020 = 0.02. <strong>Udaharan:</strong> 0.4 × 0.05 = 0.02.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q53. 4.8 ÷ 0.06 ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 80. <strong>Poori Samajh:</strong> Divisor 0.06 ka decimal hatane ke liye upar-neeche 100 se guna karein: 480 ÷ 6 = 80. <strong>Udaharan:</strong> 480 / 6 = 80.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q54. 100 se chhoti sabse badi prime sankhya kaun si hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 97. <strong>Poori Samajh:</strong> 98 even hai, aur 99 ke factors 1, 3, 9, 11, 33, 99 hain (composite hai); 97 kisi bhi chhoti sankhya se bhag nahi hota. <strong>Udaharan:</strong> 97 एक अभाज्य संख्या है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q55. Teen ankon ki (3-digit) sabse chhoti aur sabse badi sankhyaon ka yog kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1,099. <strong>Poori Samajh:</strong> 3-digit ki sabse chhoti sankhya 100 hai aur sabse badi sankhya 999 hai; 100 + 999 = 1,099. <strong>Udaharan:</strong> 100 + 999 = 1,099.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q56. Kisi sankhya ke 1 se 12 tak ke squares me 7² aur 11² ke maan kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 7² = 49 aur 11² = 121. <strong>Poori Samajh:</strong> Square nikalne ke liye sankhya ko khud se ek baar guna karte hain. <strong>Udaharan:</strong> 7 × 7 = 49; 11 × 11 = 121.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q57. 1 se 10 tak ke cubes me 6³ ka maan kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 216. <strong>Poori Samajh:</strong> 6 × 6 = 36 aur 36 × 6 = 216. <strong>Udaharan:</strong> 6³ = 216.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q58. Kisi sankhya ka unit digit (ikayi ka ank) kabhi 2, 3, 7, ya 8 ho sakta hai agar woh ek perfect square ho?</summary>
+        <p><strong>Sahi Jawab:</strong> Nahi, kisi bhi perfect square ka aakhiri ank kabhi 2, 3, 7, ya 8 nahi ho sakta. <strong>Poori Samajh:</strong> 0 se 9 tak ke ankon ke squares ka aakhiri ank sirf 0, 1, 4, 5, 6, ya 9 hi aata hai. <strong>Udaharan:</strong> 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=36, 7²=49, 8²=64, 9²=81.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q59. Agar do sankhyaon ka yog 50 hai aur unka antar 14 hai, toh badi aur chhoti sankhya kya hongi?</summary>
+        <p><strong>Sahi Jawab:</strong> Badi sankhya 32 aur chhoti sankhya 18. <strong>Poori Samajh:</strong> Yog aur antar diya ho toh Badi = (Yog + Antar)/2 = (50 + 14)/2 = 32, aur Chhoti = (Yog − Antar)/2 = (50 − 14)/2 = 18. <strong>Udaharan:</strong> 32 + 18 = 50 और 32 − 18 = 14।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q60. Kisi sankhya ke 3/4 bhag ka maan 36 hai, toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 48. <strong>Poori Samajh:</strong> Maan lein sankhya x hai, toh (3/4)x = 36 → x = 36 × (4/3) = 12 × 4 = 48. <strong>Udaharan:</strong> 48 का 3/4 = 36।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q61. 12, 15, aur 20 ka LCM kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 60. <strong>Poori Samajh:</strong> 12 = 2²×3, 15 = 3×5, 20 = 2²×5; sabhi prime factors ki maximum power lene par 2² × 3 × 5 = 4 × 15 = 60 milta hai. <strong>Udaharan:</strong> 60 को 12, 15 और 20 तीनों से पूरा भाग किया जा सकता है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q62. 36, 54, aur 72 ka HCF kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 18. <strong>Poori Samajh:</strong> 36 = 18×2, 54 = 18×3, 72 = 18×4; 18 teeno ko poora bhag karta hai aur isse bada common factor nahi hai. <strong>Udaharan:</strong> HCF(36, 54, 72) = 18।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q63. Kisi sankhya ko 7 se bhag dene par sheshfal (remainder) kya-kya aa sakta hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 0 se 6 tak koi bhi integer (0, 1, 2, 3, 4, 5, ya 6). <strong>Poori Samajh:</strong> Remainder hamesha divisor (7) se chhota aur ≥ 0 hota hai. <strong>Udaharan:</strong> 23 ÷ 7 me bhagfal 3 aur sheshfal 2 aata hai.</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q64. Dividend, Divisor, Quotient, aur Remainder me kya mool sambandha hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Dividend = (Divisor × Quotient) + Remainder. <strong>Poori Samajh:</strong> Bhag ka uttar jaanchne ke liye yeh niyam hamesha kaam aata hai. <strong>Udaharan:</strong> 29 = (5 × 5) + 4।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q65. Lagatar tin sankhyaon (consecutive integers) ka yog hamesha kis sankhya se vibhajit hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 3 se. <strong>Poori Samajh:</strong> Maan lein sankhyaayein n, n+1, n+2 hain; inka yog 3n + 3 = 3(n + 1) hota hai, jo hamesha 3 ka multiple hai. <strong>Udaharan:</strong> 7 + 8 + 9 = 24, jo 3 से भाग होता है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q66. Do visham (odd) sankhyaon ka yog aur antar hamesha kis prakar ki sankhya hoti hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Hamesha sam (even) sankhya. <strong>Poori Samajh:</strong> Odd + Odd = Even aur Odd − Odd = Even hota hai. <strong>Udaharan:</strong> 9 + 5 = 14 (even) और 9 − 5 = 4 (even)।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q67. Do visham (odd) sankhyaon ka gunanfal hamesha kaisa hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Hamesha visham (odd) sankhya. <strong>Poori Samajh:</strong> Kisi product me kam se kam ek even factor ho tabhi product even banta hai; odd × odd me koi even factor nahi hota. <strong>Udaharan:</strong> 7 × 9 = 63 (odd)।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q68. 1 se 100 tak me kul kitne prime numbers hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 25 prime numbers. <strong>Poori Samajh:</strong> 1 se 50 tak 15 aur 51 se 100 tak 10 prime numbers hote hain; kul 15 + 10 = 25. <strong>Udaharan:</strong> 2 sabse chhota aur 97 sabse bada prime (1–100 me) hai।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q69. Kisi sankhya ko 0.25 se guna karna kis bhinna se guna karne ke barabar hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1/4 se guna karne (ya 4 se bhag dene) ke barabar. <strong>Poori Samajh:</strong> 0.25 = 25/100 = 1/4 hota hai. <strong>Udaharan:</strong> 80 × 0.25 = 80 ÷ 4 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q70. Kisi sankhya ko 0.5 se bhag dena kis sankhya se guna karne ke barabar hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 2 se guna karne ke barabar. <strong>Poori Samajh:</strong> 0.5 = 1/2 hota hai; x ÷ (1/2) = x × 2. <strong>Udaharan:</strong> 15 ÷ 0.5 = 15 × 2 = 30।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q71. 3/5 ko percentage (प्रतिशत) me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 60%. <strong>Poori Samajh:</strong> Kisi fraction ko percentage me badalne ke liye 100 se guna karte hain: (3/5) × 100% = 300/5% = 60%. <strong>Udaharan:</strong> 3/5 = 60%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q72. 45% ko simplest fraction me kaise likhenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 9/20. <strong>Poori Samajh:</strong> 45% = 45/100; ansh aur har ko 5 se bhag dene par 9/20 aata hai. <strong>Udaharan:</strong> 45/100 = 9/20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q73. Kisi sankhya ke 20% ka maan 18 hai, toh woh sankhya kya hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 90. <strong>Poori Samajh:</strong> 20% = 1/5 hota hai; (1/5) × sankhya = 18 → sankhya = 18 × 5 = 90. <strong>Udaharan:</strong> 90 का 20% = 18।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q74. Agar kisi sankhya ko pehle 10% badhaya jaaye aur phir 10% kam kiya jaaye, toh kul badlav kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 1% ki kami (net 1% decrease). <strong>Poori Samajh:</strong> Successive percentage formula x + y + (xy)/100 se: +10 − 10 + (10×(−10))/100 = −1%. <strong>Udaharan:</strong> 100 → 110 (10% badha) → 99 (10% ghata), kul 1% kam hua।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q75. 240 ka 15% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 36. <strong>Poori Samajh:</strong> 240 ka 10% = 24 aur 5% = 12; dono ka yog 24 + 12 = 36. <strong>Udaharan:</strong> (15/100) × 240 = 36।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q76. Kisi sankhya ka 12.5% (12½%) fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1/8. <strong>Poori Samajh:</strong> 12.5/100 = 125/1000 = 1/8. <strong>Udaharan:</strong> 160 का 12.5% = 160 ÷ 8 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q77. 1/3 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 33⅓% (ya lagbhag 33.33%). <strong>Poori Samajh:</strong> (1/3) × 100% = 100/3% = 33⅓%. <strong>Udaharan:</strong> 90 का 1/3 = 30, जो 90 का 33⅓% है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q78. 2/3 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 66⅔% (ya lagbhag 66.67%). <strong>Poori Samajh:</strong> 2 × (33⅓%) = 66⅔%. <strong>Udaharan:</strong> 2/3 = 66⅔%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q79. 1/6 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 16⅔% (ya lagbhag 16.67%). <strong>Poori Samajh:</strong> (1/6) × 100% = 100/6% = 50/3% = 16⅔%. <strong>Udaharan:</strong> 60 का 16⅔% = 10।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q80. 1/7 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 14²/₇% (ya lagbhag 14.29%). <strong>Poori Samajh:</strong> (1/7) × 100% = 100/7% = 14²/₇%. <strong>Udaharan:</strong> 70 का 14²/₇% = 10।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q81. 1/9 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 11¹/₉% (ya lagbhag 11.11%). <strong>Poori Samajh:</strong> (1/9) × 100% = 100/9% = 11¹/₉%. <strong>Udaharan:</strong> 90 का 11¹/₉% = 10।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q82. 1/11 percentage me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 9¹/₁₁% (ya lagbhag 9.09%). <strong>Poori Samajh:</strong> (1/11) × 100% = 100/11% = 9¹/₁₁%. <strong>Udaharan:</strong> 110 का 9¹/₁₁% = 10।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q83. Agar A, B se 25% adhik hai, toh B, A se kitne pratishat kam hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 20% kam. <strong>Poori Samajh:</strong> Percentage decrease = [r / (100 + r)] × 100% = [25 / 125] × 100% = (1/5) × 100% = 20%. <strong>Udaharan:</strong> B = 100 मानें तो A = 125; B, A से 25 कम है, और (25/125)×100 = 20%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q84. Agar X, Y se 20% kam hai, toh Y, X se kitne pratishat adhik hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 25% adhik. <strong>Poori Samajh:</strong> Percentage increase = [r / (100 − r)] × 100% = [20 / 80] × 100% = (1/4) × 100% = 25%. <strong>Udaharan:</strong> Y = 100 मानें तो X = 80; Y, X से 20 अधिक है, और (20/80)×100 = 25%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q85. Kisi pariksha me 400 me se 340 ank aane par percentage kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 85%. <strong>Poori Samajh:</strong> Percentage = (Prapt ank / Kul ank) × 100 = (340 / 400) × 100 = 85%. <strong>Udaharan:</strong> 340/400 = 85%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q86. Unit digit nikalne ke niyam me 7²³ ka unit digit kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 3. <strong>Poori Samajh:</strong> 7 ki powers ka unit digit har 4 ke baad repeat hota hai: 7¹→7, 7²→9, 7³→3, 7⁴→1. 23 ko 4 se bhag dene par remainder 3 bachta hai, isliye 7³ ka unit digit 3 aayega. <strong>Udaharan:</strong> 23 ÷ 4 में शेष 3 → इकाई अंक 3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q87. 2⁴⁰ ka unit digit kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 6. <strong>Poori Samajh:</strong> 2 ki powers ka unit digit har 4 ke baad repeat hota hai: 2¹→2, 2²→4, 2³→8, 2⁴→6. 40, 4 se poora bhag hota hai (remainder 0/4th cycle), isliye unit digit 6 aayega. <strong>Udaharan:</strong> 2⁴⁰ का इकाई अंक 6 है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q88. 5⁹⁹ aur 6⁵⁰ ke unit digits kya honge?</summary>
+        <p><strong>Sahi Jawab:</strong> 5⁹⁹ ka unit digit 5 aur 6⁵⁰ ka unit digit 6. <strong>Poori Samajh:</strong> 0, 1, 5, aur 6 ki kisi bhi positive integer power ka unit digit wahi ank (0, 1, 5, ya 6) rehta hai. <strong>Udaharan:</strong> 5 की किसी भी घात का अंत 5 से और 6 का 6 से होता है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q89. 10! (10 factorial) me aakhir me kul kitne zeros (trailing zeroes) aayenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 2 zeros. <strong>Poori Samajh:</strong> Trailing zeros 2 × 5 ke jodon se bante hain; 1 se 10 me 5 ke multiples sirf 5 aur 10 hain (10 ÷ 5 = 2). <strong>Udaharan:</strong> 10! में अंत में 2 शून्य आते हैं।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q90. 100! me trailing zeroes ki sankhya kaise nikali jaati hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 24 zeros. <strong>Poori Samajh:</strong> ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = 24. <strong>Udaharan:</strong> 100! के अंत में 24 शून्य होते हैं।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q91. Kisi sankhya n ke factors ki sankhya prime factorization se kaise nikali jaati hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Yadi n = p^a × q^b × ... (prime factors), toh kul factors = (a + 1)(b + 1).... <strong>Poori Samajh:</strong> Har power me 1 jodkar aapas me guna karne se total divisors mil jaate hain. <strong>Udaharan:</strong> 12 = 2² × 3¹ → (2 + 1)(1 + 1) = 3 × 2 = 6 factors (1, 2, 3, 4, 6, 12)।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q92. Kisi sankhya ka perfect number hone ka kya matlab hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Aisi positive integer jiske apne proper divisors (khud ko chhodkar sabhi factors) ka yog us sankhya ke barabar ho. <strong>Poori Samajh:</strong> 6 ke proper divisors 1, 2, 3 hain aur 1 + 2 + 3 = 6. <strong>Udaharan:</strong> 6 और 28 perfect numbers हैं।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q93. Fraction 2/5, 3/10, aur 1/2 me sabse chhoti fraction kaun si hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 3/10 sabse chhoti hai. <strong>Poori Samajh:</strong> Sabhi ka denominator 10 banayein: 2/5 = 4/10, 3/10 = 3/10, 1/2 = 5/10; sabse chhota ansh 3/10 ka hai. <strong>Udaharan:</strong> 3/10 (= 0.3) &lt; 2/5 (= 0.4) &lt; 1/2 (= 0.5)।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q94. Repeating decimal 0.333... ko p/q ke roop me kaise likha jaata hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1/3. <strong>Poori Samajh:</strong> Maan lein x = 0.333...; 10x = 3.333..., ghatane par 9x = 3 → x = 3/9 = 1/3. <strong>Udaharan:</strong> 0.333... = 1/3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q95. Repeating decimal 0.666... ka fraction roop kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 2/3. <strong>Poori Samajh:</strong> 0.666... = 2 × (0.333...) = 2 × (1/3) = 2/3. <strong>Udaharan:</strong> 0.666... = 2/3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q96. Agar 3x + 5 = 20 ho, toh x ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> x = 5. <strong>Poori Samajh:</strong> Dono taraf se 5 ghatayein: 3x = 15, phir dono taraf 3 se bhag dein: x = 15 / 3 = 5. <strong>Udaharan:</strong> 3(5) + 5 = 15 + 5 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q97. Agar x/4 − 2 = 3 ho, toh x ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> x = 20. <strong>Poori Samajh:</strong> Dono taraf 2 jodein: x/4 = 5, phir dono taraf 4 se guna karein: x = 5 × 4 = 20. <strong>Udaharan:</strong> 20/4 − 2 = 5 − 2 = 3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q98. 2x + 3y ka maan kya hoga jab x = 4 aur y = 2 ho?</summary>
+        <p><strong>Sahi Jawab:</strong> 14. <strong>Poori Samajh:</strong> Maan rakhne par: 2(4) + 3(2) = 8 + 6 = 14. <strong>Udaharan:</strong> 8 + 6 = 14।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q99. Kisi sankhya ko 1000 se guna karne par decimal point kis disha me aur kitne sthan khisakta hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Daayein (right) disha me 3 sthan. <strong>Poori Samajh:</strong> 1000 me 3 zero hain, isliye decimal 3 places right shift hota hai (zaroorat pade toh zero lagate hain). <strong>Udaharan:</strong> 2.35 × 1000 = 2,350।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q100. Kisi sankhya ko 100 se bhag dene par decimal point kis disha me aur kitne sthan khisakta hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Baayein (left) disha me 2 sthan. <strong>Poori Samajh:</strong> 100 me 2 zero hain, isliye decimal 2 places left shift hota hai. <strong>Udaharan:</strong> 45.6 ÷ 100 = 0.456।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q101. Kisi sankhya ko 5 se guna karne ka aasan shortcut kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Sankhya ko 10 se guna karke 2 se bhag de dein (ya pehle 2 se bhag dekar 10 se guna karein). <strong>Poori Samajh:</strong> Kyunki 5 = 10 / 2 hota hai. <strong>Udaharan:</strong> 48 × 5 = (48 × 10) ÷ 2 = 480 ÷ 2 = 240।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q102. Kisi sankhya ko 25 se guna karne ka aasan shortcut kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Sankhya ko 100 se guna karke 4 se bhag de dein. <strong>Poori Samajh:</strong> Kyunki 25 = 100 / 4 hota hai. <strong>Udaharan:</strong> 36 × 25 = (36 × 100) ÷ 4 = 3,600 ÷ 4 = 900।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q103. Kisi sankhya ko 125 se guna karne ka aasan shortcut kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Sankhya ko 1000 se guna karke 8 se bhag de dein. <strong>Poori Samajh:</strong> Kyunki 125 = 1000 / 8 hota hai. <strong>Udaharan:</strong> 16 × 125 = (16 × 1000) ÷ 8 = 16,000 ÷ 8 = 2,000।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q104. Kisi two-digit sankhya jiska unit digit 5 ho, uska square jaldi kaise nikalte hain?</summary>
+        <p><strong>Sahi Jawab:</strong> Tens digit (d) ko uske agle ank (d + 1) se guna karke aage 25 likh dete hain. <strong>Poori Samajh:</strong> (10d + 5)² = 100d(d + 1) + 25 se yeh niyam banta hai. <strong>Udaharan:</strong> 35² me 3 × 4 = 12 aur aage 25 → 1,225; 75² me 7 × 8 = 56 aur aage 25 → 5,625।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q105. 11 se kisi sankhya ka guna karne ka aasan tarika kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Sankhya ke ankon ko aapas me jodkar beech me rakhte hain (carry aaye toh aage jodte hain). <strong>Poori Samajh:</strong> Shuru aur ant ka ank waise hi rehta hai, beech ke har jode ka sum aata hai. <strong>Udaharan:</strong> 23 × 11 me 2, (2+3)=5, 3 → 253; 58 × 11 me 5, (5+8)=13 (3 rakhein, 1 carry), 8 → 638।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q106. 99 se kisi two-digit sankhya n ka guna karne ka shortcut kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> n × 99 = n × (100 − 1) = 100n − n. <strong>Poori Samajh:</strong> n ke aage do zero lagakar n ghata dein. <strong>Udaharan:</strong> 45 × 99 = 4,500 − 45 = 4,455।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q107. Kisi sankhya ka 10% aur 1% nikalne ka sabse tez tarika kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 10% ke liye decimal 1 sthan left le jaayein, aur 1% ke liye decimal 2 sthan left le jaayein. <strong>Poori Samajh:</strong> In dono ki madad se kisi bhi percentage ka hissa jaldi banaya ja sakta hai. <strong>Udaharan:</strong> 640 ka 10% = 64.0 aur 1% = 6.40; isse 11% = 64 + 6.4 = 70.4।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q108. 450 ka 30% kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 135. <strong>Poori Samajh:</strong> 450 ka 10% = 45 hai, toh 30% = 3 × 45 = 135. <strong>Udaharan:</strong> 3 × 45 = 135।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q109. 80, 60 ka kitne pratishat (percentage) hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 133⅓% (ya 133.33%). <strong>Poori Samajh:</strong> (80 / 60) × 100% = (4 / 3) × 100% = 400 / 3% = 133⅓%. <strong>Udaharan:</strong> (80/60) × 100 = 133.33%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q110. 15, 60 ka kitne pratishat hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 25%. <strong>Poori Samajh:</strong> (15 / 60) × 100% = (1 / 4) × 100% = 25%. <strong>Udaharan:</strong> 15/60 = 1/4 = 25%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q111. Agar kisi sankhya me 20 jodne par woh apne 125% ke barabar ho jaati hai, toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 80. <strong>Poori Samajh:</strong> Sankhya ka 125% hone ka matlab 25% badhna hai; 25% = 20 toh 100% = 20 × 4 = 80. <strong>Udaharan:</strong> 80 + 20 = 100, जो 80 का 125% है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q112. Kisi sankhya ke 60% aur 40% ka antar 24 hai, toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 120. <strong>Poori Samajh:</strong> 60% − 40% = 20% ka maan 24 hai; 100% = 24 × 5 = 120. <strong>Udaharan:</strong> 120 का 60% = 72 और 40% = 48; 72 − 48 = 24।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q113. A aur B ka ratio 3 : 5 hai aur dono ka kul yog 64 hai, toh A aur B ke maan kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> A = 24 aur B = 40. <strong>Poori Samajh:</strong> Kul ratio parts = 3 + 5 = 8; ek part = 64 / 8 = 8. A = 3 × 8 = 24 aur B = 5 × 8 = 40. <strong>Udaharan:</strong> 24 : 40 = 3 : 5 और 24 + 40 = 64।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q114. A : B = 2 : 3 aur B : C = 4 : 5 ho, toh A : B : C ka ratio kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 : 12 : 15. <strong>Poori Samajh:</strong> B ka maan dono jagah barabar karne ke liye pehle ratio ko 4 se (8 : 12) aur doosre ko 3 se (12 : 15) guna karein; ab B = 12 common hai. <strong>Udaharan:</strong> A : B : C = 8 : 12 : 15।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q115. 12, 16, 20, aur 24 ka average (औसत) kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 18. <strong>Poori Samajh:</strong> Average = (Sankhyaon ka yog) / (Kul sankhyaayein) = (12 + 16 + 20 + 24) / 4 = 72 / 4 = 18. <strong>Udaharan:</strong> 72 / 4 = 18।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q116. Paanch sankhyaon ka average 30 hai; unka kul yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 150. <strong>Poori Samajh:</strong> Yog = Average × Kul sankhyaayein = 30 × 5 = 150. <strong>Udaharan:</strong> 30 × 5 = 150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q117. Lagatar 7 sankhyaon (jaise 10, 11, 12, 13, 14, 15, 16) ka average kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 13 (beech wali sankhya). <strong>Poori Samajh:</strong> Equal spacing (arithmetic progression) wali odd sankhyaon ka average hamesha bilkul beech ki sankhya hoti hai. <strong>Udaharan:</strong> (10 + 16)/2 = 13।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q118. Cost Price (CP) ₹400 aur Selling Price (SP) ₹460 ho, toh profit aur profit% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> Profit = ₹60 aur Profit% = 15%. <strong>Poori Samajh:</strong> Profit = SP − CP = 460 − 400 = ₹60; Profit% = (60 / 400) × 100% = 15%. <strong>Udaharan:</strong> (60/400) × 100 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q119. CP ₹500 aur SP ₹425 ho, toh loss aur loss% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> Loss = ₹75 aur Loss% = 15%. <strong>Poori Samajh:</strong> Loss = CP − SP = 500 − 425 = ₹75; Loss% = (75 / 500) × 100% = 15%. <strong>Udaharan:</strong> (75/500) × 100 = 15%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q120. Kisi vastu par ₹800 Marked Price (MP) aur 10% discount ho, toh Selling Price kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹720. <strong>Poori Samajh:</strong> Discount = 800 ka 10% = ₹80; SP = MP − Discount = 800 − 80 = ₹720. <strong>Udaharan:</strong> 800 − 80 = ₹720।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q121. 1 kilogram me kitne grams aur 1 tonne (metric ton) me kitne kilograms hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 kg = 1,000 grams aur 1 metric ton = 1,000 kg. <strong>Poori Samajh:</strong> Metric system me 1000 ke gunajon me conversion aasan hota hai. <strong>Udaharan:</strong> 2.5 kg = 2,500 g; 3 tonnes = 3,000 kg।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q122. 1 litre me kitne millilitres aur 1 cubic metre (m³) me kitne litres hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 litre = 1,000 ml aur 1 m³ = 1,000 litres. <strong>Poori Samajh:</strong> Tank ya room ki volume ko litres me badalne me 1 m³ = 1,000 L yaad rehna zaroori hai. <strong>Udaharan:</strong> 1 m × 1 m × 1 m tank me 1,000 litre paani aata hai।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q123. 1 kilometre me kitne metres aur 1 metre me kitne centimetres hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 km = 1,000 m aur 1 m = 100 cm. <strong>Poori Samajh:</strong> Is hisaab se 1 km = 1,00,000 cm hota hai. <strong>Udaharan:</strong> 5 km = 5,000 m; 1.5 m = 150 cm।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q124. 1 hectare me kitne square metres (m²) hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 10,000 m². <strong>Poori Samajh:</strong> 100 m × 100 m ke kshetrafal ko 1 hectare kehte hain. <strong>Udaharan:</strong> 2 hectare = 20,000 m²।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q125. 1 ghante (hour) me kitne seconds hote hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 3,600 seconds. <strong>Poori Samajh:</strong> 1 hour = 60 minutes aur 1 minute = 60 seconds; 60 × 60 = 3,600 seconds. <strong>Udaharan:</strong> 2 hours = 7,200 seconds।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q126. Speed 54 km/h ko m/s (metre per second) me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 15 m/s. <strong>Poori Samajh:</strong> km/h se m/s me badalne ke liye 5/18 se guna karte hain: 54 × (5/18) = 3 × 5 = 15 m/s. <strong>Udaharan:</strong> 54 km/h = 15 m/s।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q127. Speed 20 m/s ko km/h me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 72 km/h. <strong>Poori Samajh:</strong> m/s se km/h me badalne ke liye 18/5 se guna karte hain: 20 × (18/5) = 4 × 18 = 72 km/h. <strong>Udaharan:</strong> 20 m/s = 72 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q128. Doori (Distance) = 180 km aur Samay (Time) = 3 hours ho, toh Speed kya hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 60 km/h. <strong>Poori Samajh:</strong> Speed = Distance / Time = 180 / 3 = 60 km/h. <strong>Udaharan:</strong> 180 km ÷ 3 h = 60 km/h।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q129. Simple Interest (SI) ka mool formula kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> SI = (P × R × T) / 100 (jahan P = Principal, R = Annual rate%, T = Time in years). <strong>Poori Samajh:</strong> Simple interest me har saal ka byaj mool-dhan (P) par barabar lagta hai. <strong>Udaharan:</strong> P = ₹1,000, R = 10%, T = 2 years → SI = (1000×10×2)/100 = ₹200।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q130. Amount (मिश्रधन) ka SI ke saath kya sambandha hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Amount = Principal + Interest (A = P + SI). <strong>Poori Samajh:</strong> Kul wapas ki jaane wali rashi me mool-dhan aur byaj dono jude hote hain. <strong>Udaharan:</strong> P = ₹1,000 aur SI = ₹200 → Amount = ₹1,200।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q131. 25% aur 20% ke successive discounts ka single equivalent discount kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 40%. <strong>Poori Samajh:</strong> Equivalent discount = a + b − (ab)/100 = 25 + 20 − (25×20)/100 = 45 − 5 = 40%. <strong>Udaharan:</strong> ₹100 पर 25% छूट → ₹75, फिर उस पर 20% छूट (₹15) → ₹60, कुल 40% छूट।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q132. 12 log kisi kaam ko 15 din me kar sakte hain, toh usi kaam ko 20 log kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 9 din. <strong>Poori Samajh:</strong> Work = Men × Days = 12 × 15 = 180 man-days. Ab 20 logon se din = 180 / 20 = 9 days. <strong>Udaharan:</strong> 12 × 15 = 20 × 9 = 180।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q133. A kisi kaam ko 10 din me aur B usi kaam ko 15 din me kar sakta hai; dono milkar kitne din me karenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 6 din. <strong>Poori Samajh:</strong> 10 aur 15 ka LCM 30 (kul kaam maan lein). A ka 1 din ka kaam = 3 units, B ka = 2 units; dono ka 1 din ka kaam = 5 units. Samay = 30 / 5 = 6 days. <strong>Udaharan:</strong> 30 / (3 + 2) = 6 दिन।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q134. 100 se 200 ke beech kitni sankhyaayein 5 se poori tarah vibhajit hoti hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 21 sankhyaayein (agar 100 aur 200 dono shaamil hon). <strong>Poori Samajh:</strong> 100 se 200 ke beech 5 ke multiples 100, 105, 110, ..., 200 hain; count = [(200 − 100)/5] + 1 = 20 + 1 = 21. <strong>Udaharan:</strong> (200 − 100)/5 + 1 = 21।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q135. Kisi sankhya ka 3/5 bhag, uske 2/5 bhag se 14 adhik hai; woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 70. <strong>Poori Samajh:</strong> Bhagon ka antar = (3/5 − 2/5)x = (1/5)x = 14 → x = 14 × 5 = 70. <strong>Udaharan:</strong> 70 का 3/5 (= 42) − 70 का 2/5 (= 28) = 14।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q136. Do sankhyaon ka ratio 4 : 7 hai; agar dono me 6 joda jaaye toh ratio 2 : 3 ho jaata hai—mool sankhyaayein kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 aur 21. <strong>Poori Samajh:</strong> Sankhyaayein 4k aur 7k maanein: (4k + 6)/(7k + 6) = 2/3 → 3(4k + 6) = 2(7k + 6) → 12k + 18 = 14k + 12 → 2k = 6 → k = 3. Sankhyaayein 4×3 = 12 aur 7×3 = 21. <strong>Udaharan:</strong> (12+6)/(21+6) = 18/27 = 2/3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q137. Kisi sankhya ka square root aur cube root dono integer hon, toh sabse chhoti aisi positive sankhya kaun si hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1 (aur agla 64). <strong>Poori Samajh:</strong> Jo sankhya 6th power (x⁶) ke roop me ho, uska square root (x³) aur cube root (x²) dono integer hote hain; 1⁶ = 1 aur 2⁶ = 64. <strong>Udaharan:</strong> √64 = 8 और ∛64 = 4।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q138. Kisi sankhya ko 12 se bhag dene par sheshfal 5 aata hai; agar usi sankhya ko 6 se bhag dein toh sheshfal kya aayega?</summary>
+        <p><strong>Sahi Jawab:</strong> 5. <strong>Poori Samajh:</strong> Sankhya = 12q + 5 = 6(2q) + 5; 6(2q) 6 se poora bhag hota hai, isliye sheshfal 5 hi bachega (kyunki 5 &lt; 6). <strong>Udaharan:</strong> 17 ÷ 12 में शेष 5; 17 ÷ 6 में भी शेष 5।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q139. Kisi sankhya ko 12 se bhag dene par sheshfal 7 aata hai; agar usi sankhya ko 4 se bhag dein toh sheshfal kya aayega?</summary>
+        <p><strong>Sahi Jawab:</strong> 3. <strong>Poori Samajh:</strong> Sankhya = 12q + 7 = 4(3q) + 4 + 3 = 4(3q + 1) + 3; isliye 4 se bhag dene par remainder 3 aayega. <strong>Udaharan:</strong> 19 ÷ 12 में शेष 7; 19 ÷ 4 में भागफल 4 और शेष 3।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q140. 0.9, 0.09, aur 0.009 me sabse badi sankhya kaun si hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.9. <strong>Poori Samajh:</strong> Decimal ke baad pehle sthan (tenths) par 0.9 me 9 hai, jabki baaki dono me 0 hai. <strong>Udaharan:</strong> 0.900 &gt; 0.090 &gt; 0.009।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q141. Fraction 5/8 ko percentage me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 62.5% (ya 62½%). <strong>Poori Samajh:</strong> (5/8) × 100% = 500/8% = 62.5%. <strong>Udaharan:</strong> 5/8 = 62.5%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q142. Kisi sankhya ka 75% fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 3/4. <strong>Poori Samajh:</strong> 75/100 = 3/4. <strong>Udaharan:</strong> 200 का 75% = (3/4) × 200 = 150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q143. Kisi sankhya ka 40% fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 2/5. <strong>Poori Samajh:</strong> 40/100 = 2/5. <strong>Udaharan:</strong> 50 का 40% = (2/5) × 50 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q144. Kisi sankhya ka 80% fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 4/5. <strong>Poori Samajh:</strong> 80/100 = 4/5. <strong>Udaharan:</strong> 125 का 80% = (4/5) × 125 = 100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q145. 300 ka 33⅓% kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 100. <strong>Poori Samajh:</strong> 33⅓% = 1/3 hota hai; (1/3) × 300 = 100. <strong>Udaharan:</strong> 300 ÷ 3 = 100।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q146. 240 ka 16⅔% kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 40. <strong>Poori Samajh:</strong> 16⅔% = 1/6 hota hai; (1/6) × 240 = 40. <strong>Udaharan:</strong> 240 ÷ 6 = 40।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q147. 350 ka 14²/₇% kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 50. <strong>Poori Samajh:</strong> 14²/₇% = 1/7 hota hai; (1/7) × 350 = 50. <strong>Udaharan:</strong> 350 ÷ 7 = 50।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q148. 450 ka 11¹/₉% kitna hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 50. <strong>Poori Samajh:</strong> 11¹/₉% = 1/9 hota hai; (1/9) × 450 = 50. <strong>Udaharan:</strong> 450 ÷ 9 = 50।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q149. Agar kisi sankhya ka 30% aur 25% ka yog 110 hai, toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 200. <strong>Poori Samajh:</strong> 30% + 25% = 55% ka maan 110 hai; 1% = 110 / 55 = 2, toh 100% = 2 × 100 = 200. <strong>Udaharan:</strong> 200 का 55% = 110।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q150. Kisi sankhya ke 18% ka maan 54 hai, toh usi sankhya ka 50% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 150. <strong>Poori Samajh:</strong> 18% = 54 → 1% = 54 / 18 = 3 → 100% = 300; iska 50% (aadha) = 150. <strong>Udaharan:</strong> 300 का 50% = 150।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q151. Do sankhyaon ka LCM 120 aur HCF 12 hai; agar ek sankhya 24 hai, toh doosri sankhya kya hogi?</summary>
+        <p><strong>Sahi Jawab:</strong> 60. <strong>Poori Samajh:</strong> Doosri sankhya = (LCM × HCF) / Pehli sankhya = (120 × 12) / 24 = 120 / 2 = 60. <strong>Udaharan:</strong> 24 × 60 = 120 × 12 = 1,440।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q152. Teen ghantiyan (bells) har 6, 8, aur 12 minute baad bajti hain; agar woh ek saath 8:00 AM baji hon, toh agli baar ek saath kab bajengi?</summary>
+        <p><strong>Sahi Jawab:</strong> 8:24 AM. <strong>Poori Samajh:</strong> 6, 8, aur 12 ka LCM 24 hai; isliye woh 24 minute baad (8:00 + 24 min = 8:24 AM) ek saath bajengi. <strong>Udaharan:</strong> LCM(6, 8, 12) = 24 मिनट।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q153. Kisi 5-digit sankhya 4,2a7,6 me 'a' ka kya maan rakhein ki sankhya 9 se poori tarah vibhajit ho jaaye?</summary>
+        <p><strong>Sahi Jawab:</strong> a = 8. <strong>Poori Samajh:</strong> Sabhi ankon ka yog = 4 + 2 + a + 7 + 6 = 19 + a. 19 ke baad 9 se bhag hone wala agla number 27 hai; 19 + a = 27 → a = 8. <strong>Udaharan:</strong> योग 19 + 8 = 27, जो 9 से भाग होता है।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q154. 10,000 ke sabse kareeb (nearest) 300 ka multiple kaun sa hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 9,900. <strong>Poori Samajh:</strong> 10,000 ÷ 300 = 33 remainder 100; 33 × 300 = 9,900 (100 door) aur 34 × 300 = 10,200 (200 door); 9,900 zyada kareeb hai. <strong>Udaharan:</strong> 33 × 300 = 9,900।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q155. Kisi sankhya ka 5/8 bhag, 250 hai; toh us sankhya ka 2/5 bhag kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 160. <strong>Poori Samajh:</strong> (5/8)x = 250 → x = 250 × (8/5) = 50 × 8 = 400. Ab 400 ka 2/5 = (2/5) × 400 = 160. <strong>Udaharan:</strong> 400 का 2/5 = 160।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q156. Agar 2^(x+1) = 16 ho, toh x ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> x = 3. <strong>Poori Samajh:</strong> 16 ko 2⁴ likhte hain; 2^(x+1) = 2⁴ → x + 1 = 4 → x = 3. <strong>Udaharan:</strong> 2^(3+1) = 2⁴ = 16।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q157. Agar 3^(2x−1) = 27 ho, toh x ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> x = 2. <strong>Poori Samajh:</strong> 27 = 3³ hota hai; 2x − 1 = 3 → 2x = 4 → x = 2. <strong>Udaharan:</strong> 3^(2×2−1) = 3³ = 27।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q158. √0.0064 ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.08. <strong>Poori Samajh:</strong> 64 ka square root 8 hota hai aur decimal ke baad 4 digits hain, isliye root me 2 decimal digits aayenge: 0.08. <strong>Udaharan:</strong> 0.08 × 0.08 = 0.0064।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q159. √(49/81) ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 7/9. <strong>Poori Samajh:</strong> √49 = 7 aur √81 = 9; √(a/b) = √a / √b se 7/9 milta hai. <strong>Udaharan:</strong> (7/9)² = 49/81।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q160. 1 + 2 + 3 + ... + 50 ka yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 1,275. <strong>Poori Samajh:</strong> Sutra n(n+1)/2 se: 50 × 51 / 2 = 25 × 51 = 1,275. <strong>Udaharan:</strong> 25 × 51 = 1,275।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q161. 2 + 4 + 6 + ... + 40 ka yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 420. <strong>Poori Samajh:</strong> 2 se 40 tak kul 20 even sankhyaayein hain (n = 20); n(n + 1) = 20 × 21 = 420. <strong>Udaharan:</strong> 20 × 21 = 420।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q162. 1 + 3 + 5 + ... + 29 ka yog kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 225. <strong>Poori Samajh:</strong> 1 se 29 tak odd sankhyaon ki sankhya n = (29 + 1)/2 = 15 hai; yog = n² = 15² = 225. <strong>Udaharan:</strong> 15² = 225।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q163. 1² + 2² + 3² + ... + n² (pratham n natural numbers ke squares ka yog) ka sutra kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> n(n + 1)(2n + 1) / 6. <strong>Poori Samajh:</strong> Vargon ka yog jaldi nikalne me yeh sutra kaam aata hai. <strong>Udaharan:</strong> n = 3 के लिए 1 + 4 + 9 = 14, और 3×4×7/6 = 84/6 = 14।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q164. 1³ + 2³ + 3³ + ... + n³ (pratham n natural numbers ke cubes ka yog) ka sutra kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> [n(n + 1) / 2]². <strong>Poori Samajh:</strong> Yeh 1 se n tak ke yog ka square hota hai. <strong>Udaharan:</strong> n = 3 के लिए 1 + 8 + 27 = 36, और (3×4/2)² = 6² = 36।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q165. Arithmetic Progression (AP) ka nth term (aₙ) nikalne ka sutra kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> aₙ = a + (n − 1)d (jahan a = pehla pad, d = common difference, n = pad ki sankhya). <strong>Poori Samajh:</strong> Har agla pad pichhle pad me d jodkar banta hai. <strong>Udaharan:</strong> AP 3, 7, 11, ... me a = 3, d = 4; 5wa pad = 3 + 4×4 = 19।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q166. AP ke pehle n padon ka yog (Sₙ) nikalne ka ek aam formula kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Sₙ = (n / 2)[2a + (n − 1)d] (ya pehla aur aakhiri pad pata ho toh Sₙ = (n / 2)(first + last)). <strong>Poori Samajh:</strong> Samaantar shreni ka sum nikalne me yeh upyogi hai. <strong>Udaharan:</strong> 2, 4, 6, 8 का योग = (4/2)(2 + 8) = 2 × 10 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q167. Kisi sankhya ka 40%, kisi doosri sankhya ke 2/3 ke barabar hai; dono sankhyaon ka ratio kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 5 : 3. <strong>Poori Samajh:</strong> (40/100)A = (2/3)B → (2/5)A = (2/3)B → A/B = (2/3) × (5/2) = 5/3 → A : B = 5 : 3. <strong>Udaharan:</strong> A = 5, B = 3 → 40% of 5 = 2 और 2/3 of 3 = 2।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q168. Ek tanki 6 ghante me bhar sakti hai aur ek leak use 12 ghante me khali kar sakta hai; dono khule hon toh tanki kitne ghante me bharegi?</summary>
+        <p><strong>Sahi Jawab:</strong> 12 ghante. <strong>Poori Samajh:</strong> 6 aur 12 ka LCM 12 units (tanki ki capacity). Bharnay ki speed = +2 units/hr, khali karne ki = −1 unit/hr; net speed = +1 unit/hr. Samay = 12 / 1 = 12 hours. <strong>Udaharan:</strong> 12 / (2 − 1) = 12 घंटे।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q169. Kisi class me 30 ladke aur 20 ladkiyan hain; ladkiyon ka percentage kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 40%. <strong>Poori Samajh:</strong> Kul vidyarthi = 30 + 20 = 50. Ladkiyon ka percentage = (20 / 50) × 100% = 40%. <strong>Udaharan:</strong> (20/50) × 100 = 40%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q170. Kisi vastra ka dam ₹600 se badhkar ₹750 ho gaya; badhotri ka percentage kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 25%. <strong>Poori Samajh:</strong> Badhotri = 750 − 600 = ₹150. Percentage increase = (150 / 600) × 100% = (1/4) × 100% = 25%. <strong>Udaharan:</strong> (150/600) × 100 = 25%।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q171. Kisi chhote sankhya-samooh [12, 18, 24] ka average aur range (अंतर: max − min) kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> Average = 18 aur Range = 12. <strong>Poori Samajh:</strong> Average = (12 + 18 + 24)/3 = 54/3 = 18; Range = 24 − 12 = 12. <strong>Udaharan:</strong> Average = 18, Range = 12।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q172. Roman Numeral 'XL', 'XC', aur 'CD' ke maan kya hain?</summary>
+        <p><strong>Sahi Jawab:</strong> XL = 40, XC = 90, aur CD = 400. <strong>Poori Samajh:</strong> Bade symbol se pehle chhota symbol aane par subtract karte hain: 50 − 10 = 40, 100 − 10 = 90, 500 − 100 = 400. <strong>Udaharan:</strong> XL = 40, XC = 90, CD = 400।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q173. Roman Numeral me 'MCMXCIV' ka maan kya banta hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1994. <strong>Poori Samajh:</strong> M (1000) + CM (900) + XC (90) + IV (4) = 1994. <strong>Udaharan:</strong> 1000 + 900 + 90 + 4 = 1994।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q174. Kisi sankhya ka 1/2, us sankhya ke 1/3 se 12 bada hai; toh woh sankhya kya hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 72. <strong>Poori Samajh:</strong> (1/2 − 1/3)x = 12 → (1/6)x = 12 → x = 12 × 6 = 72. <strong>Udaharan:</strong> 72 का 1/2 (= 36) − 72 का 1/3 (= 24) = 12।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q175. 0.125 fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 1/8. <strong>Poori Samajh:</strong> 125 / 1000 = 1 / 8. <strong>Udaharan:</strong> 0.125 = 1/8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q176. 0.375 fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 3/8. <strong>Poori Samajh:</strong> 375 / 1000 = 3 / 8. <strong>Udaharan:</strong> 0.375 = 3/8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q177. 0.625 fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 5/8. <strong>Poori Samajh:</strong> 625 / 1000 = 5 / 8. <strong>Udaharan:</strong> 0.625 = 5/8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q178. 0.875 fraction me kitna hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 7/8. <strong>Poori Samajh:</strong> 875 / 1000 = 7 / 8. <strong>Udaharan:</strong> 0.875 = 7/8।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q179. Kisi sankhya ko 9 se bhag dene par remainder kabhi 9 ya usse bada kyun nahi ho sakta?</summary>
+        <p><strong>Sahi Jawab:</strong> Kyunki remainder hamesha divisor (9) se chhota hota hai; 9 ya usse zyada bache toh ek baar aur bhag lag jaata hai. <strong>Poori Samajh:</strong> 0 ≤ Remainder &lt; Divisor hamesha satya rehta hai. <strong>Udaharan:</strong> 9 से भाग देने पर संभावित शेष केवल 0 से 8 तक हो सकते हैं।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q180. Agar kisi sankhya ka 30% = 45 hai, toh us sankhya ka 120% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 180. <strong>Poori Samajh:</strong> 30% = 45 → 10% = 15 → 100% = 150. Ab 120% = 150 + (150 ka 20%) = 150 + 30 = 180 (ya seedha 4 × 45 = 180). <strong>Udaharan:</strong> 4 × 45 = 180।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q181. Ek dukandar ₹200 ki cheez ko 10% profit par bechta hai; selling price kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹220. <strong>Poori Samajh:</strong> Profit = 200 ka 10% = ₹20; SP = 200 + 20 = ₹220. <strong>Udaharan:</strong> 200 × 1.10 = ₹220।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q182. Ek cheez ₹360 me bechne par 20% profit hota hai; uska cost price kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹300. <strong>Poori Samajh:</strong> SP = 120% of CP → 360 = 1.2 × CP → CP = 360 / 1.2 = ₹300. <strong>Udaharan:</strong> 300 + (300 का 20% = 60) = ₹360।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q183. Ek cheez ₹270 me bechne par 10% loss hota hai; uska cost price kya tha?</summary>
+        <p><strong>Sahi Jawab:</strong> ₹300. <strong>Poori Samajh:</strong> SP = 90% of CP → 270 = 0.9 × CP → CP = 270 / 0.9 = ₹300. <strong>Udaharan:</strong> 300 − (300 का 10% = 30) = ₹270।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q184. 15, 25, aur 40 ka LCM kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 600. <strong>Poori Samajh:</strong> 15 = 3×5, 25 = 5², 40 = 2³×5; maximum powers: 2³ × 3 × 5² = 8 × 3 × 25 = 600. <strong>Udaharan:</strong> LCM(15, 25, 40) = 600।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q185. 42 aur 70 ka HCF kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 14. <strong>Poori Samajh:</strong> 42 = 14 × 3 aur 70 = 14 × 5; dono ka sabse bada common divisor 14 hai. <strong>Udaharan:</strong> HCF(42, 70) = 14।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q186. Kisi sankhya ke 2/7 bhag ka maan 18 hai; toh us sankhya ka 5/7 bhag kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 45. <strong>Poori Samajh:</strong> 2 parts = 18 → 1 part = 9 → 5 parts = 5 × 9 = 45. <strong>Udaharan:</strong> 5 × 9 = 45।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q187. Agar x + y = 12 aur x − y = 4 ho, toh x² − y² ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 48. <strong>Poori Samajh:</strong> Algebraic identity x² − y² = (x + y)(x − y) = 12 × 4 = 48. <strong>Udaharan:</strong> 12 × 4 = 48।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q188. Agar a + b = 10 aur ab = 21 ho, toh a² + b² ka maan kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 58. <strong>Poori Samajh:</strong> (a + b)² = a² + b² + 2ab → 10² = a² + b² + 2(21) → 100 = a² + b² + 42 → a² + b² = 100 − 42 = 58. <strong>Udaharan:</strong> 100 − 42 = 58।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q189. (a + b)² aur (a − b)² ka yog aam taur par kis ke barabar hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 2(a² + b²). <strong>Poori Samajh:</strong> (a² + 2ab + b²) + (a² − 2ab + b²) = 2a² + 2b² = 2(a² + b²). <strong>Udaharan:</strong> (a+b)² + (a−b)² = 2(a² + b²)।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q190. (a + b)² aur (a − b)² ka antar aam taur par kis ke barabar hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 4ab. <strong>Poori Samajh:</strong> (a² + 2ab + b²) − (a² − 2ab + b²) = 4ab. <strong>Udaharan:</strong> (a+b)² − (a−b)² = 4ab।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q191. 1008 ko kaun si sabse chhoti sankhya se guna kiya jaaye ki gunanfal ek perfect square ban jaaye?</summary>
+        <p><strong>Sahi Jawab:</strong> 7 se. <strong>Poori Samajh:</strong> 1008 = 16 × 63 = 2⁴ × 3² × 7¹. Yahan 2⁴ aur 3² ki power even hai, par 7 ki power 1 (odd) hai; pair banane ke liye 7 se guna karna hoga. <strong>Udaharan:</strong> 1008 × 7 = 7,056 = 84²।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q192. 250 ko kaun si sabse chhoti sankhya se guna kiya jaaye ki gunanfal ek perfect cube ban jaaye?</summary>
+        <p><strong>Sahi Jawab:</strong> 4 se. <strong>Poori Samajh:</strong> 250 = 125 × 2 = 5³ × 2¹. 5³ pehle se cube hai, par 2¹ ko 2³ banane ke liye 2² = 4 se guna karna hoga. <strong>Udaharan:</strong> 250 × 4 = 1,000 = 10³।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q193. 1 से 20 के बीच कुल कितने prime numbers हैं?</summary>
+        <p><strong>Sahi Jawab:</strong> 8 prime numbers. <strong>Poori Samajh:</strong> Ye hain: 2, 3, 5, 7, 11, 13, 17, 19. <strong>Udaharan:</strong> 1–20 में 8 अभाज्य संख्याएँ हैं।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q194. Kisi sankhya ke 25% aur 15% ka yog 80 hai; us sankhya ka 10% kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 20. <strong>Poori Samajh:</strong> 25% + 15% = 40% = 80 → 10% = 80 / 4 = 20 (kyunki 40% = 4 × 10%). <strong>Udaharan:</strong> 80 ÷ 4 = 20।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q195. Agar 5x = 3y ho, toh x : y ka ratio kya hoga?</summary>
+        <p><strong>Sahi Jawab:</strong> 3 : 5. <strong>Poori Samajh:</strong> 5x = 3y se x / y = 3 / 5 → x : y = 3 : 5. <strong>Udaharan:</strong> x = 3, y = 5 रखने पर 5(3) = 15 और 3(5) = 15।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q196. 180 seconds ko minutes aur seconds me kaise likhenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 3 minutes (0 seconds). <strong>Poori Samajh:</strong> 1 minute = 60 seconds; 180 ÷ 60 = 3 minutes. <strong>Udaharan:</strong> 180 s = 3 min।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q197. 2.5 hours ko minutes me kaise badlenge?</summary>
+        <p><strong>Sahi Jawab:</strong> 150 minutes. <strong>Poori Samajh:</strong> 2.5 × 60 = 150 minutes. <strong>Udaharan:</strong> 2.5 hr = 150 min।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q198. 0.04 ka square root kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.2. <strong>Poori Samajh:</strong> 0.2 × 0.2 = 0.04 hota hai. <strong>Udaharan:</strong> √0.04 = 0.2।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q199. 0.008 ka cube root kya hota hai?</summary>
+        <p><strong>Sahi Jawab:</strong> 0.2. <strong>Poori Samajh:</strong> 0.2 × 0.2 × 0.2 = 0.008 hota hai. <strong>Udaharan:</strong> ∛0.008 = 0.2।</p>
+      </details>
+
+      <details class="qa-item">
+        <summary>Q200. Math Part 1 (Q1 se Q200) ne kin mool vishyon ko cover kiya?</summary>
+        <p><strong>Sahi Jawab:</strong> Number System, Divisibility rules, BODMAS, LCM &amp; HCF, Fractions &amp; Decimals, Powers/Roots, Percentage, Ratio/Average aur shortcuts. <strong>Poori Samajh:</strong> Har uttar me sahi maan ke saath step-by-step samajh aur udaharan diya gaya hai. <strong>Udaharan:</strong> Math Q1–Q200।</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/terms.html">Terms &amp; Conditions</a>
+    </div>
+    <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const qaSearch = document.getElementById("qaSearch");
+    const qaItems = document.querySelectorAll("details.qa-item");
+
+    qaSearch.addEventListener("input", () => {
+      const q = qaSearch.value.toLowerCase().trim();
+      qaItems.forEach(item => {
+        const match = item.innerText.toLowerCase().includes(q);
+        item.style.display = match ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
