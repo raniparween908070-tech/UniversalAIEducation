@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Navbar } from './components/Navbar';
-import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { UniversalChat } from './pages/UniversalChat';
 import { Categories } from './pages/Categories';
@@ -47,36 +45,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className={`min-h-screen flex flex-col font-sans ${darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
-        <Navbar settings={settings} darkMode={darkMode} setDarkMode={setDarkMode} />
-
-        <div className={`border-b px-4 py-2 text-sm ${darkMode ? 'bg-slate-900/90 border-slate-800 text-slate-200' : 'bg-teal-50 border-teal-200 text-slate-800'}`}>
-          <div className="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
-            <span>
-              <strong>Science Q&amp;A Banks</strong> (Part 1A, Part 2A &amp; Part 2B Q401–Q500)
-            </span>
-            <div className="flex items-center flex-wrap gap-2">
-              <a
-                href="/science-part-1a.html"
-                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
-              >
-                Part 1A →
-              </a>
-              <a
-                href="/science-part-2a.html"
-                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
-              >
-                Part 2A →
-              </a>
-              <a
-                href="/science-part-2b.html"
-                className="px-3 py-1 rounded-md bg-teal-700 hover:bg-teal-600 text-white font-medium no-underline"
-              >
-                Part 2B (401–500) →
-              </a>
-            </div>
-          </div>
-        </div>
-
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Home settings={settings} darkMode={darkMode} />} />
@@ -90,8 +58,6 @@ export default function App() {
             <Route path="/admin" element={<AdminDashboard darkMode={darkMode} onSettingsUpdate={setSettings} />} />
           </Routes>
         </main>
-
-        <Footer settings={settings} darkMode={darkMode} />
       </div>
     </BrowserRouter>
   );
