@@ -39,6 +39,30 @@
       color: var(--text);
       line-height: 1.6;
     }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
     .hero {
       max-width: 960px;
       margin: 22px auto 14px;
@@ -228,11 +252,16 @@
 </head>
 <body>
   <section class="hero">
-    <h1>Free Study Notes &amp; Q&amp;A</h1>
-    <p>Bina kisi login ya limit ke World GK, Science, Hindi, Math aur English ke aasan notes aur sawal-jawab padhein.</p>
-    <a class="hero-ai-btn" href="/assessment">Try AI Assessment (1–2 Free Questions) &rarr;</a>
+    <div class="lang-switch" role="group" aria-label="Language toggle">
+      <button type="button" class="lang-btn active" id="btnHi" data-lang="hi">हिन्दी</button>
+      <button type="button" class="lang-btn" id="btnEn" data-lang="en">English</button>
+    </div>
+
+    <h1 id="heroTitle">मुफ्त स्टडी नोट्स और सवाल-जवाब</h1>
+    <p id="heroSubtitle">बिना किसी लॉगिन या लिमिट के World GK, Science, Hindi, Math और English के आसान नोट्स और सवाल-जवाब पढ़ें।</p>
+    <a class="hero-ai-btn" id="heroAiBtn" href="/assessment">Try AI Assessment (1–2 Free Questions) &rarr;</a>
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Topic search karein... (jaise World GK, Science, Sandhi, Samas, Math, English)" />
+      <input type="text" id="searchInput" placeholder="टॉपिक खोजें... (जैसे World GK, Science, Sandhi, Samas, Math, English)" />
     </div>
     <div class="filters">
       <button class="filter-btn active" data-cat="all">All</button>
@@ -484,16 +513,16 @@
 
     <section class="latest-stories-box" id="latest-stories">
       <div class="latest-stories-header">
-        <h2 class="section-title" style="margin:0;">Latest Education Stories</h2>
-        <a href="/stories">Sabhi Stories Dekhein &rarr;</a>
+        <h2 class="section-title" id="latestStoriesTitle" style="margin:0;">Latest Education Stories</h2>
+        <a href="/stories" id="allStoriesLink">Sabhi Stories Dekhein &rarr;</a>
       </div>
       <div id="latestStoriesList">Loading latest stories...</div>
     </section>
 
     <section class="qa-box" id="qa">
-      <h2 class="section-title" style="margin-top:0;">AI Assessment &amp; Instant Study Q&amp;A</h2>
+      <h2 class="section-title" id="qaSectionTitle" style="margin-top:0;">AI Assessment &amp; Instant Study Q&amp;A</h2>
       <div class="qa-banner">
-        <p><strong>AI Assessment</strong> me 1–2 sawal poochein ya niche <strong>Q&amp;A Banks</strong> kholein.</p>
+        <p id="qaBannerText"><strong>AI Assessment</strong> me 1–2 sawal poochein ya niche <strong>Q&amp;A Banks</strong> kholein.</p>
         <div class="qa-actions">
           <a class="open-qa-btn" href="/assessment">AI Assessment &rarr;</a>
           <a class="open-qa-btn" href="/stories">All Stories &rarr;</a>
@@ -529,19 +558,131 @@
 
   <footer>
     <div class="footer-links">
-      <a href="/about">About Us</a>
-      <a href="/contact">Contact Us</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/disclaimer">Disclaimer</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="/stories">Stories</a>
-      <a href="/assessment">AI Assessment</a>
-      <a href="/admin">Admin Panel</a>
+      <a href="/about" id="fAbout">About Us</a>
+      <a href="/contact" id="fContact">Contact Us</a>
+      <a href="/privacy-policy" id="fPrivacy">Privacy Policy</a>
+      <a href="/disclaimer" id="fDisclaimer">Disclaimer</a>
+      <a href="/terms" id="fTerms">Terms &amp; Conditions</a>
+      <a href="/stories" id="fStories">Stories</a>
+      <a href="/assessment" id="fAssessment">AI Assessment</a>
+      <a href="/admin" id="fAdmin">Admin Panel</a>
     </div>
-    <p>&copy; 2026 Universal AI Learning. All rights reserved.</p>
+    <p id="footerCopy">&copy; 2026 Universal AI Learning. All rights reserved.</p>
   </footer>
 
   <script>
+    const LANG_KEY = "ual_lang_v1";
+    const LANG_DATA = {
+      hi: {
+        title: "Universal AI Learning | मुफ्त स्टडी नोट्स और सवाल-जवाब",
+        heroTitle: "मुफ्त स्टडी नोट्स और सवाल-जवाब",
+        heroSubtitle: "बिना किसी लॉगिन या लिमिट के World GK, Science, Hindi, Math और English के आसान नोट्स और सवाल-जवाब पढ़ें।",
+        heroAiBtn: "AI Assessment आज़माएं (1–2 मुफ्त सवाल) →",
+        searchPlaceholder: "टॉपिक खोजें... (जैसे World GK, Science, Sandhi, Samas, Math, English)",
+        articlesTitle: "नवीनतम स्टडी सेक्शन",
+        latestStoriesTitle: "ताज़ा एजुकेशन स्टोरीज़",
+        allStoriesLink: "सभी स्टोरीज़ देखें →",
+        qaSectionTitle: "AI Assessment और Instant Study Q&A",
+        qaBannerHtml: "<strong>AI Assessment</strong> में 1–2 सवाल पूछें या नीचे <strong>Q&amp;A Banks</strong> खोलें।",
+        readStoryText: "पूरी स्टोरी पढ़ें →",
+        noStoriesText: "अभी कोई स्टोरी पब्लिश नहीं हुई है।",
+        failedStoriesText: "ताज़ा स्टोरीज़ लोड नहीं हो पाईं।",
+        fAbout: "हमारे बारे में",
+        fContact: "संपर्क करें",
+        fPrivacy: "प्राइवेसी पॉलिसी",
+        fDisclaimer: "डिस्क्लेमर",
+        fTerms: "नियम और शर्तें",
+        fStories: "कहानियां",
+        fAssessment: "AI Assessment",
+        fAdmin: "एडमिन पैनल",
+        footerCopy: "© 2026 Universal AI Learning. सर्वाधिकार सुरक्षित।"
+      },
+      en: {
+        title: "Universal AI Learning | Free Study Notes & Q&A",
+        heroTitle: "Free Study Notes & Q&A",
+        heroSubtitle: "Read easy study notes and instant Q&A for World GK, Science, Hindi, Math, and English without login or limits.",
+        heroAiBtn: "Try AI Assessment (1–2 Free Questions) →",
+        searchPlaceholder: "Search topic... (e.g., World GK, Science, Sandhi, Samas, Math, English)",
+        articlesTitle: "Latest Study Sections",
+        latestStoriesTitle: "Latest Education Stories",
+        allStoriesLink: "View All Stories →",
+        qaSectionTitle: "AI Assessment & Instant Study Q&A",
+        qaBannerHtml: "Ask 1–2 questions in <strong>AI Assessment</strong> or open <strong>Q&amp;A Banks</strong> below.",
+        readStoryText: "Read Full Story →",
+        noStoriesText: "No stories published yet.",
+        failedStoriesText: "Could not load latest stories.",
+        fAbout: "About Us",
+        fContact: "Contact Us",
+        fPrivacy: "Privacy Policy",
+        fDisclaimer: "Disclaimer",
+        fTerms: "Terms & Conditions",
+        fStories: "Stories",
+        fAssessment: "AI Assessment",
+        fAdmin: "Admin Panel",
+        footerCopy: "© 2026 Universal AI Learning. All rights reserved."
+      }
+    };
+
+    function getCurrentLang() {
+      try {
+        const saved = localStorage.getItem(LANG_KEY);
+        return saved === "en" ? "en" : "hi";
+      } catch {
+        return "hi";
+      }
+    }
+
+    function applyLanguage(lang) {
+      const d = LANG_DATA[lang] || LANG_DATA.hi;
+      document.documentElement.lang = lang;
+      document.title = d.title;
+
+      const btnHi = document.getElementById("btnHi");
+      const btnEn = document.getElementById("btnEn");
+      if (btnHi) btnHi.classList.toggle("active", lang === "hi");
+      if (btnEn) btnEn.classList.toggle("active", lang === "en");
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("heroTitle", d.heroTitle);
+      setText("heroSubtitle", d.heroSubtitle);
+      setText("heroAiBtn", d.heroAiBtn);
+      setText("articles", d.articlesTitle);
+      setText("latestStoriesTitle", d.latestStoriesTitle);
+      setText("allStoriesLink", d.allStoriesLink);
+      setText("qaSectionTitle", d.qaSectionTitle);
+      setText("fAbout", d.fAbout);
+      setText("fContact", d.fContact);
+      setText("fPrivacy", d.fPrivacy);
+      setText("fDisclaimer", d.fDisclaimer);
+      setText("fTerms", d.fTerms);
+      setText("fStories", d.fStories);
+      setText("fAssessment", d.fAssessment);
+      setText("fAdmin", d.fAdmin);
+      setText("footerCopy", d.footerCopy);
+
+      const qaBanner = document.getElementById("qaBannerText");
+      if (qaBanner) qaBanner.innerHTML = d.qaBannerHtml;
+
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.placeholder = d.searchPlaceholder;
+
+      try {
+        localStorage.setItem(LANG_KEY, lang);
+      } catch {}
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.getAttribute("data-lang") === "en" ? "en" : "hi";
+        applyLanguage(chosen);
+        loadLatestStories();
+      });
+    });
+
     const searchInput = document.getElementById("searchInput");
     const filterBtns = document.querySelectorAll(".filter-btn");
     const cards = document.querySelectorAll("#articleGrid .card");
@@ -571,9 +712,10 @@
       });
     });
 
-    (async function loadLatestStories() {
+    async function loadLatestStories() {
       const container = document.getElementById("latestStoriesList");
       if (!container) return;
+      const d = LANG_DATA[getCurrentLang()] || LANG_DATA.hi;
 
       function esc(str) {
         return String(str || "")
@@ -598,7 +740,7 @@
         const list = Array.isArray(data.stories) ? data.stories : [];
 
         if (!list.length) {
-          container.innerHTML = "<p class='story-excerpt'>Abhi koi story publish nahi hui hai.</p>";
+          container.innerHTML = `<p class='story-excerpt'>${esc(d.noStoriesText)}</p>`;
           return;
         }
 
@@ -622,15 +764,18 @@
                 <h3>${esc(st.title)}</h3>
                 ${subHtml}
                 <p class="story-excerpt">${excerpt}</p>
-                <a class="read-btn" href="/story?slug=${slugParam}">Poori Story Padhein &rarr;</a>
+                <a class="read-btn" href="/story?slug=${slugParam}">${esc(d.readStoryText)}</a>
               </article>
             `;
           })
           .join("");
       } catch {
-        container.innerHTML = "<p class='story-excerpt'>Latest stories load nahi ho payin.</p>";
+        container.innerHTML = `<p class='story-excerpt'>${esc(d.failedStoriesText)}</p>`;
       }
-    })();
+    }
+
+    applyLanguage(getCurrentLang());
+    loadLatestStories();
   </script>
 </body>
 </html>
