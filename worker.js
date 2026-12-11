@@ -1,3 +1,6 @@
+const PRIMARY_HOST = "www.universalailearning.in";
+const NON_WWW_HOST = "universalailearning.in";
+
 const PAGES = {
   about: { title: "About Us", path: "/about" },
   contact: { title: "Contact Us", path: "/contact" },
@@ -633,6 +636,15 @@ function renderAdminPage() {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Primary domain enforcement: non-www (universalailearning.in) & http -> https://www.universalailearning.in
+    if (url.hostname === NON_WWW_HOST || url.protocol === "http:") {
+      const targetUrl = new URL(url.toString());
+      targetUrl.protocol = "https:";
+      targetUrl.hostname = PRIMARY_HOST;
+      return Response.redirect(targetUrl.toString(), 301);
+    }
+
     const pathname = url.pathname.replace(/\/+$/, "") || "/";
     const visitor = await getVisitorKey(request);
 
