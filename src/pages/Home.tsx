@@ -15,11 +15,10 @@ import {
   CheckCircle2, 
   Languages,
   Brain,
-  ShieldCheck,
   Zap,
   ChevronRight
 } from 'lucide-react';
-import { SiteSettings, Category, QuestionItem } from '../types';
+import { SiteSettings, Category, QuestionItem, UI_TEXT, getSavedLanguage } from '../types';
 import { FormattedText } from '../components/FormattedText';
 
 interface HomeProps {
@@ -35,7 +34,21 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [questions, setQuestions] = useState<QuestionItem[]>([]);
   const [openAccordion, setOpenAccordion] = useState<number | null>(0);
+  const [lang, setLang] = useState<'hi' | 'en'>(() => getSavedLanguage());
   const navigate = useNavigate();
+
+  const tx = UI_TEXT[lang];
+
+  useEffect(() => {
+    const syncLanguage = () => setLang(getSavedLanguage());
+    syncLanguage();
+    window.addEventListener('storage', syncLanguage);
+    window.addEventListener('click', syncLanguage);
+    return () => {
+      window.removeEventListener('storage', syncLanguage);
+      window.removeEventListener('click', syncLanguage);
+    };
+  }, []);
 
   useEffect(() => {
     fetch('/api/categories')
@@ -69,6 +82,7 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
         body: JSON.stringify({
           subject: selectedSubject,
           prompt: prompt,
+          language: lang,
         }),
       });
 
@@ -82,7 +96,11 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
       setAnswerResult(data?.answer || 'No response received.');
     } catch (err: any) {
       if (err?.name === 'AbortError') {
-        setAnswerResult('Request timed out (15s). Dobara try karein.');
+        setAnswerResult(
+          lang === 'hi'
+            ? 'Request timed out (15s). Dobara try karein.'
+            : 'Request timed out (15s). Please try again.'
+        );
       } else {
         setAnswerResult('Network error: ' + (err?.message || 'Unknown error'));
       }
@@ -91,8 +109,6 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
       setLoading(false);
     }
   };
-
-
 
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
@@ -118,15 +134,15 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
             
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 shadow-sm">
               <Sparkles className="w-4 h-4" />
-              <span>Universal AI Knowledge Portal • Powered by Cloudflare AI</span>
+              <span>{tx.siteName} • Cloudflare AI</span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-              {settings.heroHeading || 'Discover Knowledge & AI Solutions for Any Subject'}
+              {settings.heroHeading || tx.heroTitle}
             </h1>
 
             <p className={`text-lg sm:text-xl leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
-              {settings.heroDescription || 'Ask any question in Hindi, English, Urdu, or any language. Science, Mathematics, Coding, Grammar, GK, and more.'}
+              {settings.heroDescription || tx.heroSubtitle}
             </p>
 
             {/* Universal AI Ask Box on Home */}
@@ -142,21 +158,21 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
                       darkMode ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-100 border-slate-300 text-slate-800'
                     }`}
                   >
-                    <option value="General">🧠 General Q&A</option>
-                    <option value="Mathematics">📐 Mathematics</option>
-                    <option value="Science">🔬 Science & Physics</option>
-                    <option value="Coding">💻 Coding & Tech</option>
-                    <option value="Grammar">📖 Grammar & Translation</option>
-                    <option value="GK">🌍 General Knowledge</option>
-                    <option value="History">🏛️ History & Geography</option>
-                    <option value="Islamic">🌙 Islamic Education</option>
+                    <option value="General">{lang === 'hi' ? '🧠 सामान्य प्रश्न' : '🧠 General Q&A'}</option>
+                    <option value="Mathematics">{lang === 'hi' ? '📐 गणित' : '📐 Mathematics'}</option>
+                    <option value="Science">{lang === 'hi' ? '🔬 विज्ञान' : '🔬 Science & Physics'}</option>
+                    <option value="Coding">{lang === 'hi' ? '💻 कोडिंग व टेक' : '💻 Coding & Tech'}</option>
+                    <option value="Grammar">{lang === 'hi' ? '📖 व्याकरण व अनुवाद' : '📖 Grammar & Translation'}</option>
+                    <option value="GK">{lang === 'hi' ? '🌍 सामान्य ज्ञान (GK)' : '🌍 General Knowledge'}</option>
+                    <option value="History">{lang === 'hi' ? '🏛️ इतिहास व भूगोल' : '🏛️ History & Geography'}</option>
+                    <option value="Islamic">{lang === 'hi' ? '🌙 इस्लामी शिक्षा' : '🌙 Islamic Education'}</option>
                   </select>
 
                   <input
                     type="text"
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
-                    placeholder="Ask any question (e.g. Bharat ka samvidhan kab lagu hua? / Explain quantum physics / 25 * 35)..."
+                    placeholder={tx.searchPlaceholder}
                     className={`flex-1 w-full px-4 py-3 rounded-xl text-sm border outline-none ${
                       darkMode ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-400' : 'bg-slate-50 border-slate-300 text-slate-900 placeholder-slate-500'
                     }`}
@@ -169,11 +185,11 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
                   >
                     {loading ? (
                       <span className="flex items-center gap-2">
-                        <Zap className="w-4 h-4 animate-spin" /> Thinking...
+                        <Zap className="w-4 h-4 animate-spin" /> {lang === 'hi' ? 'सोच रहा है...' : 'Thinking...'}
                       </span>
                     ) : (
                       <>
-                        <Send className="w-4 h-4" /> Ask AI
+                        <Send className="w-4 h-4" /> {lang === 'hi' ? 'AI से पूछें' : 'Ask AI'}
                       </>
                     )}
                   </button>
@@ -187,13 +203,13 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
                 }`}>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400">
-                      <Brain className="w-4 h-4" /> Gyan AI Instant Answer
+                      <Brain className="w-4 h-4" /> {lang === 'hi' ? 'तुरंत AI जवाब' : 'Instant AI Answer'}
                     </span>
                     <button
                       onClick={() => navigate('/chat')}
                       className="text-xs text-indigo-600 dark:text-indigo-400 font-medium hover:underline flex items-center gap-1"
                     >
-                      Open in Full Chat <ChevronRight className="w-3.5 h-3.5" />
+                      {lang === 'hi' ? 'फुल चैट खोलें' : 'Open in Full Chat'} <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                   <div className="text-sm sm:text-base leading-relaxed">
@@ -205,9 +221,18 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
 
             {/* Key features badges */}
             <div className="flex flex-wrap justify-center gap-4 pt-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Hindi, English & Urdu Support</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> All Subjects & Classes</span>
-              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Interactive Quizzes & Translation</span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                {lang === 'hi' ? 'हिन्दी, English और Urdu सपोर्ट' : 'Hindi, English & Urdu Support'}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                {lang === 'hi' ? 'सभी विषय और कक्षाएं' : 'All Subjects & Classes'}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                {lang === 'hi' ? 'क्विज़ और अनुवाद टूल' : 'Interactive Quizzes & Translation'}
+              </span>
             </div>
 
           </div>
@@ -218,11 +243,15 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
           <div>
-            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Explore Disciplines</span>
-            <h2 className="text-3xl font-extrabold tracking-tight mt-1">Universal Education Categories</h2>
+            <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+              {lang === 'hi' ? 'विषय देखें' : 'Explore Disciplines'}
+            </span>
+            <h2 className="text-3xl font-extrabold tracking-tight mt-1">
+              {lang === 'hi' ? 'शिक्षा श्रेणियां' : 'Universal Education Categories'}
+            </h2>
           </div>
           <Link to="/categories" className="mt-4 md:mt-0 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
-            View All Categories <ArrowRight className="w-4 h-4" />
+            {lang === 'hi' ? 'सभी श्रेणियां देखें' : 'View All Categories'} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -264,16 +293,20 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
                 <div className="w-12 h-12 rounded-2xl bg-indigo-600/10 text-indigo-600 flex items-center justify-center mb-6">
                   <Languages className="w-6 h-6" />
                 </div>
-                <h3 className="text-2xl font-bold mb-3">Multilingual Translation Tool</h3>
+                <h3 className="text-2xl font-bold mb-3">
+                  {lang === 'hi' ? 'मल्टी-लैंग्वेज ट्रांसलेशन टूल' : 'Multilingual Translation Tool'}
+                </h3>
                 <p className={`text-sm mb-6 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
-                  Translate texts instantly between Hindi, English, Urdu, French, Spanish, and other major languages with high accuracy and context preservation.
+                  {lang === 'hi'
+                    ? 'हिन्दी, English, Urdu और अन्य भाषाओं में तुरंत टेक्स्ट का सही अर्थ के साथ अनुवाद करें।'
+                    : 'Translate texts instantly between Hindi, English, Urdu, French, Spanish, and other major languages with high accuracy and context preservation.'}
                 </p>
               </div>
               <Link
                 to="/translate"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition-colors w-fit"
               >
-                Launch Translator <ArrowRight className="w-4 h-4" />
+                {lang === 'hi' ? 'ट्रांसलेटर खोलें' : 'Launch Translator'} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -285,16 +318,20 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
                 <div className="w-12 h-12 rounded-2xl bg-violet-600/10 text-violet-600 flex items-center justify-center mb-6">
                   <Award className="w-6 h-6" />
                 </div>
-                <h3 className="text-2xl font-bold mb-3">Interactive GK & Quiz Center</h3>
+                <h3 className="text-2xl font-bold mb-3">
+                  {lang === 'hi' ? 'इंटरैक्टिव GK और क्विज़ सेंटर' : 'Interactive GK & Quiz Center'}
+                </h3>
                 <p className={`text-sm mb-6 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
-                  Test your knowledge across Indian history, science, geography, and competitive exam questions with instant scoring and detailed explanations.
+                  {lang === 'hi'
+                    ? 'इतिहास, विज्ञान, भूगोल और प्रतियोगी परीक्षाओं के प्रश्नों के साथ अपनी तैयारी जांचें।'
+                    : 'Test your knowledge across Indian history, science, geography, and competitive exam questions with instant scoring and detailed explanations.'}
                 </p>
               </div>
               <Link
                 to="/quiz"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violet-600 text-white font-semibold text-sm hover:bg-violet-700 transition-colors w-fit"
               >
-                Start Quiz Now <ArrowRight className="w-4 h-4" />
+                {lang === 'hi' ? 'क्विज़ शुरू करें' : 'Start Quiz Now'} <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
 
@@ -305,8 +342,12 @@ export const Home: React.FC<HomeProps> = ({ settings, darkMode }) => {
       {/* Popular Knowledge Questions Accordion */}
       <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Frequently Asked</span>
-          <h2 className="text-3xl font-extrabold tracking-tight mt-1">Popular Knowledge & Questions</h2>
+          <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+            {lang === 'hi' ? 'अक्सर पूछे जाने वाले' : 'Frequently Asked'}
+          </span>
+          <h2 className="text-3xl font-extrabold tracking-tight mt-1">
+            {lang === 'hi' ? 'लोकप्रिय प्रश्न और उत्तर' : 'Popular Knowledge & Questions'}
+          </h2>
         </div>
 
         <div className="space-y-4">
